@@ -1,0 +1,46 @@
+name: Try on a virtual phone
+on:
+  push:
+    branches: [widget]
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: sh gradlew assembleDebug assembleRelease
+      - name: Run on emulator
+        run: |
+          sudo chmod 666 /dev/kvm
+          export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH
+          IMG="system-images;android-34;google_apis;x86_64"
+          yes | sdkmanager "emulator" "$IMG" > /dev/null
+          echo no | avdmanager create avd -n t -k "$IMG" -d pixel_6 --force
+          emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > emu.log 2>&1 &
+          timeout 400 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+          sleep 20
+          adb install -r app/build/outputs/apk/debug/app-debug.apk
+          adb shell appwidget grantbind --package com.chargeflow.app --user 0
+          adb shell dumpsys battery set ac 1; adb shell dumpsys battery set status 2; adb shell dumpsys battery set level 82
+          mkdir -p shots
+          adb logcat -c
+          adb shell am start -W -n com.chargeflow.app/.WidgetPreview; sleep 8
+          adb exec-out screencap -p > shots/widget1.png; sleep 1
+          adb exec-out screencap -p > shots/widget2.png
+          adb shell am start -W -n com.chargeflow.app/.MainActivity; sleep 12
+          adb exec-out screencap -p > shots/app.png
+          adb shell dumpsys battery unplug; adb shell dumpsys battery set level 47; sleep 8
+          adb shell am start -W -n com.chargeflow.app/.WidgetPreview; sleep 5
+          adb exec-out screencap -p > shots/widget3.png
+          adb shell dumpsys alarm | grep -A4 "chargeflow" | head -20 || true
+          adb logcat -d | grep -E "AndroidRuntime|WidgetPreview|AppWidget|chromium.*(Error|error)" | tail -60 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots
+          path: shots

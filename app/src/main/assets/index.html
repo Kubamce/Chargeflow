@@ -34,6 +34,7 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.01em;margin:0 4px 10px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:48px;padding:10px 0;margin-left:18px;padding-right:18px}
 .row+.row{border-top:1px solid var(--line)}
 .row span:last-child{color:var(--dim);text-align:right}
+.add{width:100%;margin:0;padding:10px 18px;background:none;border:0;color:var(--tint);font:600 16px system-ui,sans-serif;justify-content:flex-start}
 .note{color:var(--dim);font-size:13px;margin:-16px 18px 26px}
 .sw{appearance:none;flex:none;width:51px;height:31px;border-radius:16px;background:#3a414d;position:relative;transition:background .25s}
 .sw::after{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
@@ -62,6 +63,7 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.01em;margin:0 4px 10px}
 <p class="note">Estimated from the charge your phone reports. It's most accurate above 80%.</p>
 <h2>All readings</h2><div class="card" id="details"></div>
 <p class="note">Power is measured at the battery. The charger itself delivers a little more, because the screen and heat use some.</p>
+<div id="widget" hidden><h2>Home screen widget</h2><div class="card"><button class="row add" id="addWidget">Add the widget</button></div><p class="note">If nothing happens, hold an empty spot on your home screen, then choose Widgets and Chargeflow.</p></div>
 <h2>Correction</h2>
 <div class="card"><label class="row" for="dual"><span>Double the current</span><input class="sw" type="checkbox" id="dual"></label></div>
 <p class="note">Turn this on only if your phone has a two-cell battery and the speed shows about half of what it should.</p>
@@ -164,7 +166,9 @@ window.onBattery=function(raw,now=Date.now()){
 window.setInsets=(t,b)=>{document.documentElement.style.setProperty("--top",t+"px");document.documentElement.style.setProperty("--bottom",b+"px")};
 window.onTilt=(x,y)=>{scene.tiltTo=Math.max(-.45,Math.min(.45,Math.atan2(x,Math.max(3,Math.abs(y)))))};
 $("dual").checked=dual;
-$("dual").onchange=e=>{dual=e.target.checked;store.set("dual",dual?"1":"0");if(cur){sess=null;onBattery(cur.raw)}};
+$("dual").onchange=e=>{dual=e.target.checked;store.set("dual",dual?"1":"0");if(window.App)App.setDual(dual);if(cur){sess=null;onBattery(cur.raw)}};
+
+if(window.App){App.setDual(dual);$("widget").hidden=false;$("addWidget").onclick=()=>App.addWidget()}
 
 /* ---------- canvases ---------- */
 function fit(c){const d=Math.min(3,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const g=c.getContext("2d");g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);return[g,w,h]}

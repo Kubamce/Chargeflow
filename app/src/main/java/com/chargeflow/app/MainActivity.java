@@ -1,7 +1,9 @@
 package com.chargeflow.app;
 
 import android.app.Activity;
+import android.appwidget.AppWidgetManager;
 import android.content.BroadcastReceiver;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
@@ -17,8 +19,10 @@ import android.os.Handler;
 import android.os.Looper;
 import android.view.HapticFeedbackConstants;
 import android.view.WindowInsets;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.Toast;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -33,6 +37,7 @@ public class MainActivity extends Activity implements SensorEventListener {
     private SensorManager sensors;
     private boolean ready;
     private int lastPlugged = -1;
+    private int ticks;
     private double designCapacity;
     private int insetTop;
     private int insetBottom;
@@ -42,6 +47,7 @@ public class MainActivity extends Activity implements SensorEventListener {
         public void run() {
             handler.removeCallbacks(this);
             push(registerReceiver(null, BATTERY));
+            if (ticks++ % 5 == 0) ChargeWidget.updateAll(MainActivity.this);
             handler.postDelayed(this, 1000);
         }
     };
@@ -68,6 +74,7 @@ public class MainActivity extends Activity implements SensorEventListener {
         web.getSettings().setDomStorageEnabled(true);
         web.getSettings().setTextZoom(100);
         web.getSettings().setUserAgentString(web.getSettings().getUserAgentString() + " ChargeflowApp");
+        web.addJavascriptInterface(new Bridge(), "App");
         web.setWebViewClient(new WebViewClient() {
             @Override
             public void onPageFinished(WebView view, String url) {
@@ -118,6 +125,29 @@ public class MainActivity extends Activity implements SensorEventListener {
         super.onDestroy();
     }
 
+    /** Called from index.html, which is the only page this app ever loads. */
+    private class Bridge {
+        @JavascriptInterface
+        public void setDual(boolean on) {
+            ChargeWidget.prefs(MainActivity.this).edit().putBoolean("dual", on).apply();
+            runOnUiThread(() -> ChargeWidget.updateAll(MainActivity.this));
+        }
+
+        @JavascriptInterface
+        public void addWidget() {
+            runOnUiThread(() -> {
+                AppWidgetManager manager = AppWidgetManager.getInstance(MainActivity.this);
+                boolean asked = manager.isRequestPinAppWidgetSupported() && manager.requestPinAppWidget(
+                        new ComponentName(MainActivity.this, ChargeWidget.class), null, null);
+                if (!asked) {
+                    Toast.makeText(MainActivity.this,
+                            "Hold an empty spot on your home screen, then choose Widgets and Chargeflow",
+                            Toast.LENGTH_LONG).show();
+                }
+            });
+        }
+    }
+
     private void sendInsets() {
         if (!ready) return;
         float density = getResources().getDisplayMetrics().density;
@@ -130,6 +160,7 @@ public class MainActivity extends Activity implements SensorEventListener {
         if (lastPlugged == 0 && plugged > 0) {
             web.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
         }
+        if (lastPlugged != plugged) ChargeWidget.updateAll(this);
         lastPlugged = plugged;
 
         JSONObject o = new JSONObject();
