@@ -9,6 +9,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.SystemClock;
+import android.util.TypedValue;
 import android.view.View;
 import android.widget.RemoteViews;
 
@@ -95,6 +96,7 @@ public class ChargeWidget extends AppWidgetProvider {
         v.setViewPadding(R.id.fill, 0, (int) Math.max(0, Math.round(top)), 0, 0);
 
         v.setTextViewText(R.id.percent, b.level + "%");
+        if (small) v.setTextViewTextSize(R.id.percent, TypedValue.COMPLEX_UNIT_DIP, b.level > 99 ? 25 : 30);
         v.setTextViewText(R.id.status, b.status());
         v.setTextColor(R.id.status, moving ? theme.color : low ? 0xFFFF7566 : glass ? 0xFFE3E8F2 : theme.idle);
         v.setTextViewText(R.id.watts, b.power());

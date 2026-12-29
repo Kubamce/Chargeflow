@@ -6,7 +6,7 @@
     <FrameLayout android:layout_width="48dp" android:layout_height="84dp" android:importantForAccessibility="noHideDescendants">
         <FrameLayout android:layout_width="41.14dp" android:layout_height="71.14dp" android:layout_marginStart="3.43dp" android:layout_marginTop="9.00dp"
             android:background="@drawable/tank_glass_48" android:clipToOutline="true">
-        <FrameLayout android:id="@+id/fill" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingTop="17dp">
+        <FrameLayout android:id="@+id/fill" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingTop="17dp">
             <ViewStub android:id="@+id/wave_mint_slow" android:inflatedId="@id/wave_mint_slow" android:layout="@layout/wave_mint_slow"
                 android:layout_width="48dp" android:layout_height="84dp" android:layout_marginStart="-3.43dp" android:layout_marginTop="-9.00dp" android:visibility="gone" />
             <ViewStub android:id="@+id/wave_mint_fast" android:inflatedId="@id/wave_mint_fast" android:layout="@layout/wave_mint_fast"

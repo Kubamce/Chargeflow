@@ -97,9 +97,11 @@ details .del{color:#ff7566;background:none;border:0;font:600 15px system-ui,sans
 [data-style=glass] .sw:not(:checked){background:rgba(255,255,255,.24)}
 [data-style=glass] #demo{background:rgba(255,255,255,.12)}
 @media(prefers-reduced-motion:reduce){body::before,body::after{animation:none!important}}
+#top{position:fixed;left:0;right:0;top:0;height:var(--top);z-index:4;background:var(--bg);opacity:.72;pointer-events:none}
 </style>
 </head>
 <body>
+<div id="top"></div>
 <main>
 <div id="demo"><span>Preview with simulated numbers</span><button id="plugBtn">Plug in</button></div>
 <section class="tab" id="t-now">

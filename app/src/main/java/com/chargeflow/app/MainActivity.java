@@ -95,8 +95,8 @@ public class MainActivity extends Activity implements SensorEventListener {
             }
         });
         web.setOnApplyWindowInsetsListener((view, insets) -> {
-            // From Android 15 the page draws behind the system bars; before that the system pads it.
-            if (Build.VERSION.SDK_INT >= 35) {
+            // From Android 11 the page draws behind the system bars; before that the system pads it.
+            if (Build.VERSION.SDK_INT >= 30) {
                 android.graphics.Insets bars = insets.getInsets(
                         WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout()
                                 | WindowInsets.Type.ime());
@@ -106,6 +106,12 @@ public class MainActivity extends Activity implements SensorEventListener {
             sendInsets();
             return insets;
         });
+        if (Build.VERSION.SDK_INT >= 30) {
+            getWindow().setDecorFitsSystemWindows(false);
+            getWindow().setStatusBarColor(Color.TRANSPARENT);
+            getWindow().setNavigationBarColor(Color.TRANSPARENT);
+            getWindow().setNavigationBarContrastEnforced(false);
+        }
         setContentView(web);
         web.loadUrl("file:///android_asset/index.html");
     }
