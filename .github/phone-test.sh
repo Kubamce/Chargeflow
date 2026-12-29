@@ -17,6 +17,8 @@ if m:
 }
 notes() { adb shell dumpsys notification --noredact | grep -E "android.(title|text)=" | grep -iE "battery|charg|full|left|limit|cooler" | sort -u; }
 adb shell settings put global hide_error_dialogs 1
+adb shell settings put secure immersive_mode_confirmations confirmed
+adb shell locksettings set-disabled false
 adb shell pm grant $A android.permission.POST_NOTIFICATIONS
 adb shell run-as $A mkdir -p shared_prefs
 printf '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map><boolean name="live" value="true" /><boolean name="alarm" value="true" /><int name="alarmLevel" value="80" /><boolean name="heat" value="true" /><int name="heatC" value="43" /><string name="theme">purple</string></map>\n' > battery.xml
@@ -30,7 +32,7 @@ echo "== plug in while closed"; adb shell dumpsys battery set ac 1; adb shell du
 sleep 65
 echo "== reach 81% and 45 C"; adb shell dumpsys battery set level 81; adb shell dumpsys battery set temp 450; sleep 5; notes
 adb shell cmd statusbar expand-notifications; sleep 4; shot 2-alerts; adb shell cmd statusbar collapse; sleep 1
-adb shell input keyevent 223; sleep 2; adb shell input keyevent 224; sleep 4; shot 3-lock; adb shell wm dismiss-keyguard; sleep 2
+adb shell input keyevent 223; sleep 2; adb shell input keyevent 224; sleep 4; shot 3-lock; adb shell dumpsys window | grep -m1 -i 'isKeyguardShowing\|mShowingLockscreen'; adb shell wm dismiss-keyguard; sleep 3
 echo "== widgets"; adb shell am start -W -n $A/.WidgetPreview > /dev/null; sleep 7; shot 4-widgets; adb shell input keyevent 4
 echo "== unplug"; adb shell dumpsys battery unplug; sleep 5
 adb shell run-as $A cat shared_prefs/log.xml

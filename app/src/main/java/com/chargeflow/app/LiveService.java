@@ -132,7 +132,6 @@ public class LiveService extends Service {
         String heat = b.celsius > 0 ? String.format(Locale.US, "%.1f °C", b.celsius) : "";
         return n.setContentTitle(join(b.level + "%", b.status(), b.power()))
                 .setContentText(join(b.time(), heat))
-                .setProgress(100, b.level, false)
                 .build();
     }
 

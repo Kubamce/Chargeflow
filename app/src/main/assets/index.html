@@ -6,7 +6,7 @@
 <title>Chargeflow</title>
 <meta name="claude:search" content="Preview of a battery monitor app for Android, with simulated numbers. A dark screen shows a battery filled with moving liquid, live charging power in watts, a two-minute chart, battery health and all readings. A button plugs in or unplugs a pretend charger.">
 <style>
-:root{--top:0px;--bottom:0px;--tint:#7ea6ff;--bg:#05070b;--card:#12161d;--line:#232933;--text:#f4f6fa;--dim:#98a2b3}
+:root{--top:0px;--bottom:0px;--tint:#7ea6ff;--accent:#3ee58f;--bg:#05070b;--card:#12161d;--line:#232933;--text:#f4f6fa;--dim:#98a2b3}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg);color-scheme:dark}
 body{background:var(--bg);color:var(--text);font:400 16px/1.4 system-ui,-apple-system,Roboto,sans-serif;font-variant-numeric:tabular-nums;-webkit-user-select:none;user-select:none;overflow-x:hidden}
@@ -34,7 +34,7 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.01em;margin:0 4px 10px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:48px;padding:10px 0;margin-left:18px;padding-right:18px}
 .row+.row{border-top:1px solid var(--line)}
 .row span:last-child{color:var(--dim);text-align:right}
-.add{width:100%;margin:0;padding:10px 18px;background:none;border:0;color:var(--tint);font:600 16px system-ui,sans-serif;justify-content:flex-start}
+.add{width:100%;margin:0;padding:10px 18px;background:none;border:0;color:var(--accent);font:600 16px system-ui,sans-serif;justify-content:flex-start}
 .note{color:var(--dim);font-size:13px;margin:-16px 18px 26px}
 .sw{appearance:none;flex:none;width:51px;height:31px;border-radius:16px;background:#3a414d;position:relative;transition:background .25s}
 .sw::after{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
@@ -48,9 +48,9 @@ section[hidden],#bed[hidden],[hidden]{display:none!important}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;background:#0d1016;border-top:1px solid var(--line);padding-bottom:var(--bottom)}
 nav button{flex:1;max-width:150px;height:58px;background:none;border:0;color:var(--dim);font:600 12px system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-nav button[aria-selected=true]{color:var(--tint)}
+nav button[aria-selected=true]{color:var(--accent)}
 .row.sub{border-top:0;min-height:44px;padding-top:0}
-input[type=range]{flex:1;height:32px;accent-color:var(--tint);min-width:0}
+input[type=range]{flex:1;height:32px;accent-color:var(--accent);min-width:0}
 .sub output{min-width:58px;text-align:right;font-weight:600}
 .themes{display:flex;justify-content:space-between;padding:16px 14px}
 .themes button{background:none;border:0;color:var(--dim);font:500 13px system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:56px;padding:2px}
@@ -65,9 +65,9 @@ details input{width:100%;font:16px system-ui,sans-serif;color:var(--text);backgr
 details .del{color:#ff7566;background:none;border:0;font:600 15px system-ui,sans-serif;min-height:46px;padding:0;margin-bottom:6px}
 .bar{padding:12px 18px}.bar+.bar{border-top:1px solid var(--line)}
 .bar div{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px}.bar div span:last-child{color:var(--dim);flex:none}
-.bar i{display:block;height:8px;border-radius:4px;background:#262d38;overflow:hidden}.bar i::after{content:"";display:block;height:100%;width:var(--w);border-radius:4px;background:var(--tint)}
+.bar i{display:block;height:8px;border-radius:4px;background:#262d38;overflow:hidden}.bar i::after{content:"";display:block;height:100%;width:var(--w);border-radius:4px;background:var(--accent)}
 .empty{padding:22px 18px;color:var(--dim)}
-#bed{position:fixed;inset:0;z-index:20;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;padding:4vh 5vw}
+#bed{position:fixed;inset:0;z-index:20;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;padding:4vh 5vw calc(4vh + 72px)}
 #bed .time{text-align:center}#clock{font-size:min(27vw,24vh);font-weight:700;letter-spacing:-.05em;line-height:1}
 #date{font-size:19px;color:var(--dim);margin-top:4px}
 #bed .stage{position:relative;width:min(92vw,56vh);height:52vh;flex:none}
@@ -76,7 +76,7 @@ details .del{color:#ff7566;background:none;border:0;font:600 15px system-ui,sans
 #bedLine{font-size:20px;font-weight:600;color:var(--tint);min-height:28px;text-align:center}
 #bedCtl{position:absolute;bottom:4vh;display:flex;gap:12px;transition:opacity .4s}#bedCtl.off{opacity:0;pointer-events:none}
 #bedCtl button{font:600 16px system-ui,sans-serif;color:#fff;background:#262d38;border:0;border-radius:24px;min-height:48px;padding:0 24px}
-@media(orientation:landscape){#bed{flex-direction:row;gap:4vw}#clock{font-size:min(19vw,46vh)}#bed .stage{width:38vw;height:88vh}#bedPct{font-size:min(8vw,15vh)}#bedLine{position:absolute;bottom:12vh;left:8vw}#bedCtl{left:8vw}}
+@media(orientation:landscape){#bed{flex-direction:row;gap:4vw;padding:4vh 5vw}#clock{font-size:min(19vw,46vh)}#bed .stage{width:38vw;height:88vh}#bedPct{font-size:min(8vw,15vh)}#bedLine{position:absolute;bottom:12vh;left:8vw}#bedCtl{left:8vw}}
 </style>
 </head>
 <body>
@@ -258,6 +258,7 @@ window.onSettings=()=>{
   for(const k of SW)$("s-"+k).checked=conf[k];
   for(const k in SL){$("s-"+k).value=conf[k];$("o-"+k).textContent=conf[k]+SL[k]}
   $("r-alarm").hidden=!conf.alarm;$("r-heat").hidden=!conf.heat;$("blocked").hidden=!(conf.live&&conf.blocked);
+  document.documentElement.style.setProperty("--accent",(THEMES[conf.theme]||THEMES.mint)[0]);
   for(const b of $("themes").children)b.setAttribute("aria-pressed",b.dataset.k===conf.theme);
 };
 for(const k of SW)$("s-"+k).onchange=e=>change(k,e.target.checked);
