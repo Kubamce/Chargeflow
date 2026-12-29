@@ -1,7 +1,7 @@
 name: Try on a virtual phone
 on:
   push:
-    branches: [v2]
+    branches: [next]
   workflow_dispatch:
 permissions:
   contents: write
