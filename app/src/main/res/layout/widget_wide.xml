@@ -25,6 +25,26 @@
                 android:layout_width="48dp" android:layout_height="84dp" android:visibility="gone" />
             <ViewStub android:id="@+id/wave_rose_fast" android:inflatedId="@id/wave_rose_fast" android:layout="@layout/wave_rose_fast"
                 android:layout_width="48dp" android:layout_height="84dp" android:visibility="gone" />
+            <ViewStub android:id="@+id/wave_ocean_slow" android:inflatedId="@id/wave_ocean_slow" android:layout="@layout/wave_ocean_slow"
+                android:layout_width="48dp" android:layout_height="84dp" android:visibility="gone" />
+            <ViewStub android:id="@+id/wave_ocean_fast" android:inflatedId="@id/wave_ocean_fast" android:layout="@layout/wave_ocean_fast"
+                android:layout_width="48dp" android:layout_height="84dp" android:visibility="gone" />
+            <ViewStub android:id="@+id/wave_lime_slow" android:inflatedId="@id/wave_lime_slow" android:layout="@layout/wave_lime_slow"
+                android:layout_width="48dp" android:layout_height="84dp" android:visibility="gone" />
+            <ViewStub android:id="@+id/wave_lime_fast" android:inflatedId="@id/wave_lime_fast" android:layout="@layout/wave_lime_fast"
+                android:layout_width="48dp" android:layout_height="84dp" android:visibility="gone" />
+            <ViewStub android:id="@+id/wave_silver_slow" android:inflatedId="@id/wave_silver_slow" android:layout="@layout/wave_silver_slow"
+                android:layout_width="48dp" android:layout_height="84dp" android:visibility="gone" />
+            <ViewStub android:id="@+id/wave_silver_fast" android:inflatedId="@id/wave_silver_fast" android:layout="@layout/wave_silver_fast"
+                android:layout_width="48dp" android:layout_height="84dp" android:visibility="gone" />
+            <ViewStub android:id="@+id/wave_aurora_slow" android:inflatedId="@id/wave_aurora_slow" android:layout="@layout/wave_aurora_slow"
+                android:layout_width="48dp" android:layout_height="84dp" android:visibility="gone" />
+            <ViewStub android:id="@+id/wave_aurora_fast" android:inflatedId="@id/wave_aurora_fast" android:layout="@layout/wave_aurora_fast"
+                android:layout_width="48dp" android:layout_height="84dp" android:visibility="gone" />
+            <ViewStub android:id="@+id/wave_sunset_slow" android:inflatedId="@id/wave_sunset_slow" android:layout="@layout/wave_sunset_slow"
+                android:layout_width="48dp" android:layout_height="84dp" android:visibility="gone" />
+            <ViewStub android:id="@+id/wave_sunset_fast" android:inflatedId="@id/wave_sunset_fast" android:layout="@layout/wave_sunset_fast"
+                android:layout_width="48dp" android:layout_height="84dp" android:visibility="gone" />
             <ImageView android:id="@+id/still" android:layout_width="48dp" android:layout_height="84dp" android:src="@drawable/still_mint" />
         </FrameLayout>
         <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/tank_frame" />

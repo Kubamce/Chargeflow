@@ -154,6 +154,7 @@ public class MainActivity extends Activity implements SensorEventListener {
                         .put("heatC", p.getInt("heatC", 43))
                         .put("dual", p.getBoolean("dual", false))
                         .put("theme", Theme.of(MainActivity.this).name())
+                        .put("style", p.getString("style", "solid"))
                         .put("blocked", !getSystemService(NotificationManager.class).areNotificationsEnabled())
                         .toString();
             } catch (JSONException e) {
@@ -184,6 +185,7 @@ public class MainActivity extends Activity implements SensorEventListener {
                     e.putInt(key, Integer.parseInt(value));
                     break;
                 case "theme":
+                case "style":
                     e.putString(key, value);
                     break;
                 default:

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/widget_bg_glass" android:gravity="center_vertical" android:orientation="horizontal"
+    android:paddingStart="20dp" android:paddingEnd="20dp">
+    <FrameLayout android:layout_width="72dp" android:layout_height="126dp" android:importantForAccessibility="noHideDescendants">
+        <FrameLayout android:layout_width="61.71dp" android:layout_height="106.71dp" android:layout_marginStart="5.14dp" android:layout_marginTop="13.50dp"
+            android:background="@drawable/tank_glass_72" android:clipToOutline="true">
+        <FrameLayout android:id="@+id/fill" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingTop="25dp">
+            <ViewStub android:id="@+id/wave_mint_slow" android:inflatedId="@id/wave_mint_slow" android:layout="@layout/wave_mint_slow"
+                android:layout_width="72dp" android:layout_height="126dp" android:layout_marginStart="-5.14dp" android:layout_marginTop="-13.50dp" android:visibility="gone" />
+            <ViewStub android:id="@+id/wave_mint_fast" android:inflatedId="@id/wave_mint_fast" android:layout="@layout/wave_mint_fast"
+                android:layout_width="72dp" android:layout_height="126dp" android:layout_marginStart="-5.14dp" android:layout_marginTop="-13.50dp" android:visibility="gone" />
+            <ViewStub android:id="@+id/wave_purple_slow" android:inflatedId="@id/wave_purple_slow" android:layout="@layout/wave_purple_slow"
+                android:layout_width="72dp" android:layout_height="126dp" android:layout_marginStart="-5.14dp" android:layout_marginTop="-13.50dp" android:visibility="gone" />
+            <ViewStub android:id="@+id/wave_purple_fast" android:inflatedId="@id/wave_purple_fast" android:layout="@layout/wave_purple_fast"
+                android:layout_width="72dp" android:layout_height="126dp" android:layout_marginStart="-5.14dp" android:layout_marginTop="-13.50dp" android:visibility="gone" />
+            <ViewStub android:id="@+id/wave_gold_slow" android:inflatedId="@id/wave_gold_slow" android:layout="@layout/wave_gold_slow"
+                android:layout_width="72dp" android:layout_height="126dp" android:layout_marginStart="-5.14dp" android:layout_marginTop="-13.50dp" android:visibility="gone" />
+            <ViewStub android:id="@+id/wave_gold_fast" android:inflatedId="@id/wave_gold_fast" android:layout="@layout/wave_gold_fast"
+                android:layout_width="72dp" android:layout_height="126dp" android:layout_marginStart="-5.14dp" android:layout_marginTop="-13.50dp" android:visibility="gone" />
+            <ViewStub android:id="@+id/wave_ice_slow" android:inflatedId="@id/wave_ice_slow" android:layout="@layout/wave_ice_slow"
+                android:layout_width="72dp" android:layout_height="126dp" android:layout_marginStart="-5.14dp" android:layout_marginTop="-13.50dp" android:visibility="gone" />
+            <ViewStub android:id="@+id/wave_ice_fast" android:inflatedId="@id/wave_ice_fast" android:layout="@layout/wave_ice_fast"
+                android:layout_width="72dp" android:layout_height="126dp" android:layout_marginStart="-5.14dp" android:layout_marginTop="-13.50dp" android:visibility="gone" />
+            <ViewStub android:id="@+id/wave_rose_slow" android:inflatedId="@id/wave_rose_slow" android:layout="@layout/wave_rose_slow"
+                android:layout_width="72dp" android:layout_height="126dp" android:layout_marginStart="-5.14dp" android:layout_marginTop="-13.50dp" android:visibility="gone" />
+            <ViewStub android:id="@+id/wave_rose_fast" android:inflatedId="@id/wave_rose_fast" android:layout="@layout/wave_rose_fast"
+                android:layout_width="72dp" android:layout_height="126dp" android:layout_marginStart="-5.14dp" android:layout_marginTop="-13.50dp" android:visibility="gone" />
+            <ViewStub android:id="@+id/wave_ocean_slow" android:inflatedId="@id/wave_ocean_slow" android:layout="@layout/wave_ocean_slow"
+                android:layout_width="72dp" android:layout_height="126dp" android:layout_marginStart="-5.14dp" android:layout_marginTop="-13.50dp" android:visibility="gone" />
+            <ViewStub android:id="@+id/wave_ocean_fast" android:inflatedId="@id/wave_ocean_fast" android:layout="@layout/wave_ocean_fast"
+                android:layout_width="72dp" android:layout_height="126dp" android:layout_marginStart="-5.14dp" android:layout_marginTop="-13.50dp" android:visibility="gone" />
+            <ViewStub android:id="@+id/wave_lime_slow" android:inflatedId="@id/wave_lime_slow" android:layout="@layout/wave_lime_slow"
+                android:layout_width="72dp" android:layout_height="126dp" android:layout_marginStart="-5.14dp" android:layout_marginTop="-13.50dp" android:visibility="gone" />
+            <ViewStub android:id="@+id/wave_lime_fast" android:inflatedId="@id/wave_lime_fast" android:layout="@layout/wave_lime_fast"
+                android:layout_width="72dp" android:layout_height="126dp" android:layout_marginStart="-5.14dp" android:layout_marginTop="-13.50dp" android:visibility="gone" />
+            <ViewStub android:id="@+id/wave_silver_slow" android:inflatedId="@id/wave_silver_slow" android:layout="@layout/wave_silver_slow"
+                android:layout_width="72dp" android:layout_height="126dp" android:layout_marginStart="-5.14dp" android:layout_marginTop="-13.50dp" android:visibility="gone" />
+            <ViewStub android:id="@+id/wave_silver_fast" android:inflatedId="@id/wave_silver_fast" android:layout="@layout/wave_silver_fast"
+                android:layout_width="72dp" android:layout_height="126dp" android:layout_marginStart="-5.14dp" android:layout_marginTop="-13.50dp" android:visibility="gone" />
+            <ViewStub android:id="@+id/wave_aurora_slow" android:inflatedId="@id/wave_aurora_slow" android:layout="@layout/wave_aurora_slow"
+                android:layout_width="72dp" android:layout_height="126dp" android:layout_marginStart="-5.14dp" android:layout_marginTop="-13.50dp" android:visibility="gone" />
+            <ViewStub android:id="@+id/wave_aurora_fast" android:inflatedId="@id/wave_aurora_fast" android:layout="@layout/wave_aurora_fast"
+                android:layout_width="72dp" android:layout_height="126dp" android:layout_marginStart="-5.14dp" android:layout_marginTop="-13.50dp" android:visibility="gone" />
+            <ViewStub android:id="@+id/wave_sunset_slow" android:inflatedId="@id/wave_sunset_slow" android:layout="@layout/wave_sunset_slow"
+                android:layout_width="72dp" android:layout_height="126dp" android:layout_marginStart="-5.14dp" android:layout_marginTop="-13.50dp" android:visibility="gone" />
+            <ViewStub android:id="@+id/wave_sunset_fast" android:inflatedId="@id/wave_sunset_fast" android:layout="@layout/wave_sunset_fast"
+                android:layout_width="72dp" android:layout_height="126dp" android:layout_marginStart="-5.14dp" android:layout_marginTop="-13.50dp" android:visibility="gone" />
+            <ImageView android:id="@+id/still" android:layout_width="72dp" android:layout_height="126dp" android:layout_marginStart="-5.14dp" android:layout_marginTop="-13.50dp" android:src="@drawable/still_mint" />
+        </FrameLayout>
+        </FrameLayout>
+        <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/tank_frame_glass" />
+        <ImageView android:id="@+id/bolt" android:layout_width="37dp" android:layout_height="37dp" android:layout_gravity="center" android:src="@drawable/bolt" android:visibility="gone" />
+    </FrameLayout>
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="18dp" android:layout_weight="1" android:orientation="vertical">
+        <TextView android:id="@+id/percent" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:includeFontPadding="false" android:shadowColor="#99000000" android:shadowRadius="6" android:shadowDy="1" android:maxLines="1" android:text="82%" android:textColor="#F4F6FA" android:textSize="52dp" android:fontFamily="sans-serif-medium" android:textStyle="bold" />
+        <TextView android:id="@+id/status" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:includeFontPadding="false" android:shadowColor="#99000000" android:shadowRadius="6" android:shadowDy="1" android:maxLines="1" android:text="On battery" android:textColor="#7EA6FF" android:textSize="15sp" android:layout_marginTop="5dp" android:ellipsize="end" android:fontFamily="sans-serif-medium" android:textStyle="bold" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="end" android:orientation="vertical">
+        <TextView android:id="@+id/watts" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:includeFontPadding="false" android:shadowColor="#99000000" android:shadowRadius="6" android:shadowDy="1" android:maxLines="1" android:text="1.9 W" android:textColor="#F4F6FA" android:textSize="24sp" android:fontFamily="sans-serif-medium" android:textStyle="bold" />
+        <TextView android:id="@+id/eta" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:includeFontPadding="false" android:shadowColor="#99000000" android:shadowRadius="6" android:shadowDy="1" android:maxLines="1" android:text="9h 20m left" android:textColor="#DCE2EC" android:textSize="14sp" android:layout_marginTop="5dp" />
+    </LinearLayout>
+</LinearLayout>

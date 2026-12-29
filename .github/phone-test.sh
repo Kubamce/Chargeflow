@@ -21,7 +21,7 @@ adb shell settings put secure immersive_mode_confirmations confirmed
 adb shell locksettings set-disabled false
 adb shell pm grant $A android.permission.POST_NOTIFICATIONS
 adb shell run-as $A mkdir -p shared_prefs
-printf '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map><boolean name="live" value="true" /><boolean name="alarm" value="true" /><int name="alarmLevel" value="80" /><boolean name="heat" value="true" /><int name="heatC" value="43" /><string name="theme">purple</string></map>\n' > battery.xml
+printf '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map><boolean name="live" value="true" /><boolean name="alarm" value="true" /><int name="alarmLevel" value="80" /><boolean name="heat" value="true" /><int name="heatC" value="43" /><string name="theme">aurora</string><string name="style">glass</string></map>\n' > battery.xml
 adb push battery.xml /data/local/tmp/ > /dev/null
 adb shell run-as $A cp /data/local/tmp/battery.xml shared_prefs/battery.xml
 adb shell dumpsys battery unplug; adb shell dumpsys battery set level 78; adb shell dumpsys battery set temp 300

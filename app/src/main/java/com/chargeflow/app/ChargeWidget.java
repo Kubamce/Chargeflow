@@ -55,12 +55,12 @@ public class ChargeWidget extends AppWidgetProvider {
 
     /** Redraws the widgets, but only when something on them has changed. */
     static void update(Context context, Battery b) {
-        String now = b.level + b.status() + b.power() + b.time() + Theme.of(context);
+        String now = b.level + b.status() + b.power() + b.time() + Theme.of(context) + Theme.glass(context);
         if (now.equals(shown)) return;
         AppWidgetManager manager = AppWidgetManager.getInstance(context);
         for (int id : manager.getAppWidgetIds(new ComponentName(context, ChargeWidget.class))) {
             Bundle o = manager.getAppWidgetOptions(id);
-            manager.updateAppWidget(id, build(context, b, Theme.of(context),
+            manager.updateAppWidget(id, build(context, b, Theme.of(context), Theme.glass(context),
                     o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0),
                     o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0)));
         }
@@ -72,11 +72,12 @@ public class ChargeWidget extends AppWidgetProvider {
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
-    static RemoteViews build(Context context, Battery b, Theme theme, int widthDp, int heightDp) {
+    static RemoteViews build(Context context, Battery b, Theme theme, boolean glass, int widthDp, int heightDp) {
         boolean small = widthDp > 0 && widthDp < 280;
         boolean tall = !small && widthDp >= 290 && heightDp >= 150;
         RemoteViews v = new RemoteViews(context.getPackageName(),
-                small ? R.layout.widget_small : tall ? R.layout.widget_wide_tall : R.layout.widget_wide);
+                glass ? small ? R.layout.widget_small_glass : tall ? R.layout.widget_wide_tall_glass : R.layout.widget_wide_glass
+                        : small ? R.layout.widget_small : tall ? R.layout.widget_wide_tall : R.layout.widget_wide);
         boolean moving = b.charging || b.full;
         boolean low = b.level <= 20 && !moving;
         boolean fast = b.charging && b.watts >= 15;
@@ -95,7 +96,7 @@ public class ChargeWidget extends AppWidgetProvider {
 
         v.setTextViewText(R.id.percent, b.level + "%");
         v.setTextViewText(R.id.status, b.status());
-        v.setTextColor(R.id.status, moving ? theme.color : low ? 0xFFFF7566 : theme.idle);
+        v.setTextColor(R.id.status, moving ? theme.color : low ? 0xFFFF7566 : glass ? 0xFFE3E8F2 : theme.idle);
         v.setTextViewText(R.id.watts, b.power());
         if (!small) v.setTextViewText(R.id.eta, b.time());
         v.setContentDescription(android.R.id.background,

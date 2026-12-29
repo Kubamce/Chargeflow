@@ -52,9 +52,9 @@ nav button[aria-selected=true]{color:var(--accent)}
 .row.sub{border-top:0;min-height:44px;padding-top:0}
 input[type=range]{flex:1;height:32px;accent-color:var(--accent);min-width:0}
 .sub output{min-width:58px;text-align:right;font-weight:600}
-.themes{display:flex;justify-content:space-between;padding:16px 14px}
-.themes button{background:none;border:0;color:var(--dim);font:500 13px system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:56px;padding:2px}
-.themes i{width:44px;height:44px;border-radius:50%;border:3px solid var(--card);outline:3px solid transparent;transition:outline-color .25s}
+.themes{display:grid;grid-template-columns:repeat(5,1fr);row-gap:16px;padding:16px 8px}
+.themes button{background:none;border:0;color:var(--dim);font:500 13px system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;padding:2px}
+.themes i{background-origin:border-box!important;width:44px;height:44px;border-radius:50%;border:3px solid var(--card);outline:3px solid transparent;transition:outline-color .25s}
 .themes [aria-pressed=true]{color:var(--text)}.themes [aria-pressed=true] i{outline-color:#fff}
 details{margin-left:18px;padding-right:18px}details+details{border-top:1px solid var(--line)}
 summary{list-style:none;display:flex;justify-content:space-between;gap:12px;padding:12px 0;min-height:64px;align-items:center}
@@ -77,6 +77,26 @@ details .del{color:#ff7566;background:none;border:0;font:600 15px system-ui,sans
 #bedCtl{position:absolute;bottom:4vh;display:flex;gap:12px;transition:opacity .4s}#bedCtl.off{opacity:0;pointer-events:none}
 #bedCtl button{font:600 16px system-ui,sans-serif;color:#fff;background:#262d38;border:0;border-radius:24px;min-height:48px;padding:0 24px}
 @media(orientation:landscape){#bed{flex-direction:row;gap:4vw;padding:4vh 5vw}#clock{font-size:min(19vw,46vh)}#bed .stage{width:38vw;height:88vh}#bedPct{font-size:min(8vw,15vh)}#bedLine{position:absolute;bottom:12vh;left:8vw}#bedCtl{left:8vw}}
+.seg{display:flex;padding:4px;gap:4px}
+.seg button{flex:1;min-height:44px;border:0;border-radius:18px;background:none;color:var(--dim);font:600 16px system-ui,sans-serif;transition:background .25s,color .25s}
+.seg [aria-pressed=true]{background:#39424f;color:#fff}
+/* Glass: the backdrop is already soft, so only the tab bar, which content scrolls under, needs a real blur. */
+[data-style=glass]{--card:rgba(255,255,255,.085);--line:rgba(255,255,255,.13);--dim:#bcc5d4;--bg:#070a12}
+[data-style=glass] body{background:none}
+[data-style=glass] body::before,[data-style=glass] body::after{content:"";position:fixed;z-index:-1;width:150vmax;height:95vmax;border-radius:50%;opacity:.42;transition:opacity .6s;animation:drift 26s ease-in-out infinite alternate}
+[data-style=glass] body::before{left:-85vmax;top:-32vmax;background:radial-gradient(closest-side,var(--accent),transparent)}
+[data-style=glass] body::after{right:-88vmax;bottom:-34vmax;background:radial-gradient(closest-side,var(--second),transparent);animation-direction:alternate-reverse}
+@keyframes drift{to{transform:translate(9vmax,7vmax) scale(1.12)}}
+[data-style=glass] .card{background:linear-gradient(150deg,rgba(255,255,255,.17),rgba(255,255,255,.06) 42%,rgba(255,255,255,.09));box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.32),0 10px 30px rgba(0,0,0,.22);border-radius:26px}
+[data-style=glass] nav{left:16px;right:16px;bottom:calc(var(--bottom) + 10px);max-width:448px;margin:0 auto;padding:0 6px;border:0;border-radius:32px;background:linear-gradient(rgba(58,66,84,.84),rgba(24,29,41,.88));-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.38),0 12px 34px rgba(0,0,0,.45)}
+[data-style=glass] nav button{height:62px;max-width:none}
+[data-style=glass] nav button[aria-selected=true]{color:#fff;background:rgba(255,255,255,.16);border-radius:26px;height:52px;margin:5px 0}
+[data-style=glass] main{padding-bottom:calc(var(--bottom) + 104px)}
+[data-style=glass] .seg [aria-pressed=true]{background:rgba(255,255,255,.22)}
+[data-style=glass] details input,[data-style=glass] .bar i{background:rgba(255,255,255,.13)}
+[data-style=glass] .sw:not(:checked){background:rgba(255,255,255,.24)}
+[data-style=glass] #demo{background:rgba(255,255,255,.12)}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -121,7 +141,9 @@ details .del{color:#ff7566;background:none;border:0;font:600 15px system-ui,sans
 <p class="note" id="blocked" hidden>Notifications are blocked for Chargeflow, so alerts can't appear. Allow them in app settings.</p>
 <p class="note">These keep a small notification visible. If they stop on their own, allow background activity and auto-launch in app settings.</p>
 <div class="card"><button class="row add" id="appSet">Open app settings</button></div>
+<h2>Style</h2><div class="card seg" id="styles"><button data-k="solid">Solid</button><button data-k="glass">Glass</button></div>
 <h2>Color</h2><div class="card themes" id="themes"></div>
+<p class="note">Style and color also change the home screen widget.</p>
 <h2>Home screen widget</h2><div class="card"><button class="row add" id="addWidget">Add the widget</button></div>
 <p class="note">If nothing happens, hold an empty spot on your home screen, then choose Widgets and Chargeflow.</p>
 <h2>Correction</h2>
@@ -144,10 +166,10 @@ const NATIVE=/ChargeflowApp/.test(navigator.userAgent);
 
 /* ---------- readings ---------- */
 let microLocked=store.get("micro")==="1";
-const THEMES={mint:["#3ee58f","#7ea6ff"],purple:["#b08aff","#8c97bd"],gold:["#ffb938","#8fa3c7"],ice:["#55cfff","#8c9bb8"],rose:["#ff78b8","#939fc4"]};
+const THEMES={mint:["#3ee58f","#7ea6ff"],purple:["#b08aff","#8c97bd"],gold:["#ffb938","#8fa3c7"],ice:["#55cfff","#8c9bb8"],rose:["#ff78b8","#939fc4"],ocean:["#4c8dff","#8795c2"],lime:["#bce84a","#93a3b8"],silver:["#d3dbe8","#8d98ab"],aurora:["#3fe8b4","#7f95d6","#7a3df0"],sunset:["#ff9a4d","#a393be","#c2308f"]};   // charging, on battery, optional second liquid color
 // In the browser preview there is no phone behind the page, so sample data stands in for it.
 const PHONE=window.App||(()=>{
-  const S={live:true,alarm:true,alarmLevel:80,heat:false,heatC:43,dual:false,theme:"mint",blocked:false},H=36e5,D=24*H,n=Date.now();
+  const S={live:true,alarm:true,alarmLevel:80,heat:false,heatC:43,dual:false,theme:"mint",style:"solid",blocked:false},H=36e5,D=24*H,n=Date.now();
   const c=(ago,min,from,to,peak,avg,hot,source,name)=>({start:n-ago,end:n-ago+min*6e4,from,to,peak,wms:avg*min*6e4,ms:min*6e4,hot,source,mAh0:from*52,mAh1:to*52,name});
   let ch=[c(9*D,96,22,100,17.9,12.4,34.1,4,"Wireless pad"),c(6*D,61,31,90,31.2,21,36.5,1,"Old charger"),c(3*D,24,18,82,98.6,61,41.8,1,"Fast charger"),c(D,19,34,80,95.3,58.2,40.9,1,"Fast charger"),c(5*H,40,51,72,9.7,8.1,31.2,2,"")];
   return{getSettings:()=>JSON.stringify(S),set(k,v){S[k]=v==="true"?true:v==="false"?false:isNaN(v)?v:+v;if(k==="live"&&!S.live)S.alarm=S.heat=false;if((k==="alarm"||k==="heat")&&S[k])S.live=true},
@@ -214,7 +236,7 @@ window.onBattery=function(raw,now=Date.now()){
   if(!was&&s.plugged)scene.cable.to=1;
   const low=s.level!=null&&s.level<=20;
   const T=THEMES[conf.theme]||THEMES.mint,tint=s.charging?T[0]:low?"#ff7566":T[1];
-  document.documentElement.style.setProperty("--tint",tint);scene.setTint(tint);
+  document.documentElement.style.setProperty("--tint",tint);scene.setTint(tint,s.charging&&T[2]);
   scene.level.to=s.level==null?0:s.level/100;
   scene.power=s.charging&&!s.full?(s.W==null?8:s.W):0;
   $("state").textContent=s.full&&s.plugged?"Fully charged":s.charging?"Charging":s.plugged?"Plugged in, not charging":"On battery";
@@ -258,12 +280,15 @@ window.onSettings=()=>{
   for(const k of SW)$("s-"+k).checked=conf[k];
   for(const k in SL){$("s-"+k).value=conf[k];$("o-"+k).textContent=conf[k]+SL[k]}
   $("r-alarm").hidden=!conf.alarm;$("r-heat").hidden=!conf.heat;$("blocked").hidden=!(conf.live&&conf.blocked);
+  document.documentElement.dataset.style=conf.style;document.documentElement.style.setProperty("--second",(THEMES[conf.theme]||THEMES.mint)[2]||(THEMES[conf.theme]||THEMES.mint)[1]);
+  for(const b of $("styles").children)b.setAttribute("aria-pressed",b.dataset.k===conf.style);
   document.documentElement.style.setProperty("--accent",(THEMES[conf.theme]||THEMES.mint)[0]);
   for(const b of $("themes").children)b.setAttribute("aria-pressed",b.dataset.k===conf.theme);
 };
 for(const k of SW)$("s-"+k).onchange=e=>change(k,e.target.checked);
 for(const k in SL){$("s-"+k).oninput=e=>{$("o-"+k).textContent=e.target.value+SL[k]};$("s-"+k).onchange=e=>change(k,e.target.value)}
-for(const k in THEMES){const b=document.createElement("button"),i=document.createElement("i");i.style.background=THEMES[k][0];b.dataset.k=k;b.append(i,k[0].toUpperCase()+k.slice(1));b.onclick=()=>change("theme",k);$("themes").append(b)}
+for(const k in THEMES){const b=document.createElement("button"),i=document.createElement("i");i.style.background=THEMES[k][2]?`linear-gradient(${THEMES[k][0]},${THEMES[k][2]})`:THEMES[k][0];b.dataset.k=k;b.append(i,k[0].toUpperCase()+k.slice(1));b.onclick=()=>change("theme",k);$("themes").append(b)}
+for(const b of $("styles").children)b.onclick=()=>change("style",b.dataset.k);
 $("addWidget").onclick=()=>PHONE.addWidget();$("appSet").onclick=()=>PHONE.openAppSettings();onSettings();
 
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -320,7 +345,7 @@ function drawChart(now,tint){
   const[g,w,h]=fit($("chart"));
   const max=niceMax(Math.max(1,...hist.map(p=>p[1]))*1.05);
   $("chartMax").textContent="top line "+max+" W";
-  g.strokeStyle="#2a313d";g.lineWidth=1;for(const y of[1,h/2,h-1]){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}
+  g.strokeStyle="rgba(255,255,255,.13)";g.lineWidth=1;for(const y of[1,h/2,h-1]){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}
   if(hist.length<2)return;
   const X=t=>w-4-(now-t)/120000*(w-4),Y=v=>h-2-v/max*(h-4);
   g.beginPath();hist.forEach((p,i)=>i?g.lineTo(X(p[0]),Y(p[1])):g.moveTo(X(p[0]),Y(p[1])));
@@ -334,19 +359,19 @@ const spring=(k,c,v=0)=>({v,to:v,s:0,step(dt){this.s+=((this.to-this.v)*k-this.s
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const scene={
   level:spring(28,7),cable:spring(190,15),pop:spring(320,13,1),tilt:0,tiltV:0,tiltTo:0,power:0,flow:0,t:0,slosh:0,
-  col:[126,166,255],colTo:[126,166,255],bubbles:[],rings:[],pulses:[],
-  setTint(t){this.colTo=hex(t)},
+  col:[126,166,255],colTo:[126,166,255],deep:[40,70,128],deepTo:[40,70,128],bubbles:[],rings:[],pulses:[],
+  setTint(t,deep){this.colTo=hex(t);this.deepTo=deep?hex(deep):this.colTo.map((c,i)=>c*[.32,.42,.5][i])},
   plugIn(){this.cable.to=1;this.hit=false},
   unplug(){this.cable.to=0;this.pulses=[];this.slosh=6},
   impact(){this.hit=true;this.pop.s=-2.4;this.slosh=15;this.rings.push({a:0},{a:-.16},{a:-.32});for(let i=0;i<26;i++)this.bubble(true)},
   bubble(burst){this.bubbles.push({x:Math.random()*2-1,y:1.02+(burst?Math.random()*.15:0),r:1.5+Math.random()*(burst?6:4),v:.1+Math.random()*.16+(burst?.25:0),p:Math.random()*7})},
-  still(){this.level.v=this.level.to;this.cable.v=this.cable.to;this.pop.v=1;this.tilt=0;this.slosh=0;this.col=this.colTo.slice();this.bubbles=[];this.rings=[];this.pulses=[];this.draw();$("pct").textContent=Math.round(this.level.v*100)},
+  still(){this.level.v=this.level.to;this.cable.v=this.cable.to;this.pop.v=1;this.tilt=0;this.slosh=0;this.col=this.colTo.slice();this.deep=this.deepTo.slice();this.bubbles=[];this.rings=[];this.pulses=[];this.draw();$("pct").textContent=Math.round(this.level.v*100)},
   step(dt){
     this.t+=dt;this.level.step(dt);this.cable.step(dt);this.pop.step(dt);
     if(this.cable.to===1&&this.hit===false&&this.cable.v>.97)this.impact();
     this.tiltV+=((this.tiltTo-this.tilt)*60-this.tiltV*5)*dt;this.tilt+=this.tiltV*dt;
     this.slosh*=Math.exp(-dt*1.3);
-    this.col=this.col.map((c,i)=>c+(this.colTo[i]-c)*Math.min(1,dt*4));
+    this.col=this.col.map((c,i)=>c+(this.colTo[i]-c)*Math.min(1,dt*4));this.deep=this.deep.map((c,i)=>c+(this.deepTo[i]-c)*Math.min(1,dt*4));
     this.flow+=(this.power-this.flow)*Math.min(1,dt*2);
     const f=Math.min(1,this.flow/45);           // real watts drive the motion
     if(this.flow>.3){
@@ -372,17 +397,18 @@ const scene={
       g.fillStyle="#aab2bf";g.beginPath();g.roundRect(cx-8,tip-7,16,9,2);g.fill();
     }
     g.save();g.translate(cx,cy);g.scale(this.pop.v,2-this.pop.v);g.translate(0,-cy);
-    g.fillStyle="#39414e";g.beginPath();g.roundRect(-24,top-13,48,16,[7,7,0,0]);g.fill();
-    g.fillStyle="#0d1118";g.beginPath();g.roundRect(x0,top,cw,ch,R);g.fill();
+    g.fillStyle=conf.style==="glass"&&!bed?"rgba(255,255,255,.5)":"#39414e";g.beginPath();g.roundRect(-24,top-13,48,16,[7,7,0,0]);g.fill();
+    const glass=conf.style==="glass"&&!bed;g.fillStyle=glass?"rgba(255,255,255,.07)":"#0d1118";g.beginPath();g.roundRect(x0,top,cw,ch,R);g.fill();
     g.save();g.beginPath();g.roundRect(x0+6,top+6,cw-12,ch-12,R-6);g.clip();
     const lv=Math.max(0,Math.min(1.04,this.level.v)),sy=base-6-(ch-12)*lv,A=(lv>.985?1:4)+Math.min(this.slosh,14),slope=Math.tan(this.tilt)*(lv>.985?.1:1);
     const wave=(ph,k,amp)=>{g.beginPath();g.moveTo(x0,base);for(let x=x0;x<=cw/2+4;x+=4)g.lineTo(x,sy+x*slope+Math.sin(x*k+ph)*amp+Math.sin(x*k*1.9-ph*.7)*amp*.35);g.lineTo(cw/2+4,base);g.closePath()};
     g.fillStyle=c(.38);wave(this.t*1.7+2,.032,A*1.25);g.fill();
-    const lg=g.createLinearGradient(0,sy,0,base);lg.addColorStop(0,c(.95));lg.addColorStop(1,`rgba(${r*.32|0},${gr*.42|0},${b*.5|0},1)`);
+    const lg=g.createLinearGradient(0,sy,0,base);lg.addColorStop(0,c(.95));lg.addColorStop(1,`rgb(${this.deep.map(Math.round)})`);
     g.fillStyle=lg;wave(-this.t*2.2,.026,A);g.fill();
     for(const q of this.bubbles){const y=top+6+(ch-12)*q.y,fade=Math.min(1,Math.max(0,(y-sy)/26));g.fillStyle=`rgba(255,255,255,${.34*fade})`;g.beginPath();g.arc(q.x*(cw/2-16)+Math.sin(this.t*2+q.p)*5,y,q.r,0,7);g.fill()}
     g.restore();
-    g.strokeStyle="#39414e";g.lineWidth=3;g.beginPath();g.roundRect(x0,top,cw,ch,R);g.stroke();
+    if(glass){const sh=g.createLinearGradient(x0,top,cw/2,base);sh.addColorStop(0,"rgba(255,255,255,.34)");sh.addColorStop(.32,"rgba(255,255,255,.03)");sh.addColorStop(.8,"rgba(255,255,255,0)");sh.addColorStop(1,"rgba(255,255,255,.2)");g.fillStyle=sh;g.beginPath();g.roundRect(x0+3,top+3,cw-6,ch-6,R-3);g.fill()}
+    g.strokeStyle=glass?"rgba(255,255,255,.5)":"#39414e";g.lineWidth=glass?2:3;g.beginPath();g.roundRect(x0,top,cw,ch,R);g.stroke();
     g.strokeStyle="rgba(255,255,255,.2)";g.lineWidth=5;g.lineCap="round";g.beginPath();g.moveTo(x0+19,top+62);g.lineTo(x0+19,top+122);g.stroke();
     g.restore();
   }

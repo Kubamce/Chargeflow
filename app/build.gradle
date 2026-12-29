@@ -8,8 +8,8 @@ android {
         applicationId "com.chargeflow.app"
         minSdk 26
         targetSdk 35
-        versionCode 3
-        versionName "2.0"
+        versionCode 4
+        versionName "2.1"
     }
 
     // A fixed personal key, so a newer build installs over the old one.
