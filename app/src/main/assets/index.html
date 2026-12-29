@@ -299,7 +299,7 @@ function compare(charges){
 let bed=false,dim=false,ctl=0;
 function bedTick(){
   if(!bed)return;const d=new Date();
-  $("clock").textContent=d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+  $("clock").textContent=new Intl.DateTimeFormat([],{hour:"numeric",minute:"2-digit"}).formatToParts(d).filter(x=>x.type!=="dayPeriod").map(x=>x.value).join("").trim();
   $("date").textContent=d.toLocaleDateString([],{weekday:"long",day:"numeric",month:"long"});
   // Move everything a little each minute so nothing burns into the screen.
   const m=d.getMinutes();for(const x of[...$("bed").children].slice(0,3))x.style.transform=`translate(${(m%5-2)*5}px,${(m%7-3)*4}px)`;
