@@ -1,0 +1,31 @@
+plugins { id "com.android.application" }
+
+android {
+    namespace "com.chargeflow.app"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.chargeflow.app"
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName "1.0"
+    }
+
+    // A fixed personal key, so a newer build installs over the old one.
+    // Make your own private key before publishing on Google Play.
+    signingConfigs {
+        personal {
+            storeFile file("personal.keystore")
+            storePassword "android"
+            keyAlias "personal"
+            keyPassword "android"
+        }
+    }
+    buildTypes { release { signingConfig signingConfigs.personal } }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    lint { checkReleaseBuilds false }
+}

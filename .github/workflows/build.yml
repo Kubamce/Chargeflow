@@ -1,0 +1,22 @@
+name: Build app
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: |
+          sh gradlew assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk Chargeflow.apk
+      - run: gh release create "v${{ github.run_number }}" Chargeflow.apk --title "Chargeflow ${{ github.run_number }}"
+        env:
+          GH_TOKEN: ${{ github.token }}
