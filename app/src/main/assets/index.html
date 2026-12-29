@@ -97,7 +97,8 @@ details .del{color:#ff7566;background:none;border:0;font:600 15px system-ui,sans
 [data-style=glass] .sw:not(:checked){background:rgba(255,255,255,.24)}
 [data-style=glass] #demo{background:rgba(255,255,255,.12)}
 @media(prefers-reduced-motion:reduce){body::before,body::after{animation:none!important}}
-#top{position:fixed;left:0;right:0;top:0;height:var(--top);z-index:4;background:var(--bg);opacity:.72;pointer-events:none}
+#top{position:fixed;left:0;right:0;top:0;height:calc(var(--top) + 16px);z-index:4;background:linear-gradient(var(--bg) 35%,transparent);opacity:0;transition:opacity .25s;pointer-events:none}
+#top.on{opacity:.9}
 </style>
 </head>
 <body>
@@ -427,6 +428,7 @@ function frame(t){
   if(bed||tab==="now"&&scrollY<440)scene.draw();
 }
 requestAnimationFrame(frame);
+addEventListener("scroll",()=>$("top").classList.toggle("on",scrollY>8),{passive:true});
 addEventListener("resize",()=>{if(cur){drawChart(Date.now(),getComputedStyle(document.documentElement).getPropertyValue("--tint").trim());if(calm.matches)scene.still()}});
 
 /* ---------- browser preview only ---------- */
