@@ -3,6 +3,8 @@ on:
   push:
     branches: [widget]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -27,13 +29,16 @@ jobs:
           sleep 15; tail -25 emu.log
           pgrep -f qemu-system > /dev/null || exit 1
           timeout 400 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
-          sleep 20
+          sleep 90; adb shell uptime
           adb install -r app/build/outputs/apk/debug/app-debug.apk
           adb shell appwidget grantbind --package com.chargeflow.app --user 0
           adb shell dumpsys battery set ac 1; adb shell dumpsys battery set status 2; adb shell dumpsys battery set level 82
           mkdir -p shots
           adb logcat -c
           adb shell am start -W -n com.chargeflow.app/.WidgetPreview; sleep 8
+          adb shell dumpsys gfxinfo com.chargeflow.app reset > /dev/null; sleep 5
+          adb shell dumpsys gfxinfo com.chargeflow.app | grep -E "Total frames|Janky frames:|percentile" | head -8
+          adb shell top -b -n 1 | head -12
           adb exec-out screencap -p > shots/widget1.png; sleep 1
           adb exec-out screencap -p > shots/widget2.png
           adb shell am start -W -n com.chargeflow.app/.MainActivity; sleep 12
@@ -42,9 +47,11 @@ jobs:
           adb shell am start -W -n com.chargeflow.app/.WidgetPreview; sleep 5
           adb exec-out screencap -p > shots/widget3.png
           adb shell dumpsys alarm | grep -A4 "chargeflow" | head -20 || true
-          adb logcat -d | grep -E "AndroidRuntime|WidgetPreview|AppWidget|chromium.*(Error|error)" | tail -60 || true
-      - uses: actions/upload-artifact@v4
+          adb logcat -d | grep -E "AndroidRuntime|WidgetPreview|ANR in|FATAL|chromium.*(Error|error)" | tail -30 || true
+      - name: Save screenshots
         if: always()
-        with:
-          name: shots
-          path: shots
+        run: |
+          cd shots
+          git init -q -b screenshots
+          git add . && git -c user.name=ci -c user.email=ci@localhost commit -qm "Test screenshots"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" screenshots
