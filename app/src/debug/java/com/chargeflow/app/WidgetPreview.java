@@ -38,23 +38,23 @@ public class WidgetPreview extends Activity {
             v.setPadding(0, 0, 0, 0);
             add(list, v, 340, 160);
         }
-        add(list, sample(9, false, 2.1, 38, 340, 110), 340, 110);
-        add(list, sample(100, true, 0, 0, 340, 110), 340, 110);
+        add(list, sample(Theme.mint, 9, false, 2.1, 38, 340, 110), 340, 110);
+        add(list, sample(Theme.gold, 88, true, 71, 9, 340, 110), 340, 110);
         LinearLayout row = new LinearLayout(this);
         list.addView(row);
-        add(row, sample(64, false, 1.9, 540, 160, 160), 160, 160);
-        add(row, sample(35, true, 88.4, 21, 160, 160), 160, 160);
+        add(row, sample(Theme.ice, 64, false, 1.9, 540, 160, 160), 160, 160);
+        add(row, sample(Theme.purple, 35, true, 88.4, 21, 160, 160), 160, 160);
     }
 
-    private View sample(int level, boolean plugged, double watts, double minutes, int w, int h) {
-        ChargeWidget.Reading r = new ChargeWidget.Reading();
+    private View sample(Theme theme, int level, boolean plugged, double watts, double minutes, int w, int h) {
+        Battery r = new Battery();
         r.level = level;
         r.plugged = plugged;
         r.full = plugged && level == 100;
         r.charging = plugged && !r.full;
         r.watts = watts;
         r.minutes = minutes;
-        return ChargeWidget.build(this, r, w, h).apply(getApplicationContext(), list);
+        return ChargeWidget.build(this, r, theme, w, h).apply(getApplicationContext(), list);
     }
 
     private void add(LinearLayout parent, View v, int w, int h) {

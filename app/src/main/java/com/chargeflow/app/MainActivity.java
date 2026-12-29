@@ -1,24 +1,34 @@
 package com.chargeflow.app;
 
+import android.Manifest;
 import android.app.Activity;
+import android.app.NotificationManager;
 import android.appwidget.AppWidgetManager;
 import android.content.BroadcastReceiver;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.SharedPreferences;
+import android.content.pm.ActivityInfo;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.hardware.Sensor;
 import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
+import android.net.Uri;
 import android.os.BatteryManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.provider.Settings;
 import android.view.HapticFeedbackConstants;
+import android.view.View;
+import android.view.Window;
 import android.view.WindowInsets;
+import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -38,6 +48,7 @@ public class MainActivity extends Activity implements SensorEventListener {
     private boolean ready;
     private int lastPlugged = -1;
     private int ticks;
+    private boolean bedside;
     private double designCapacity;
     private int insetTop;
     private int insetBottom;
@@ -47,7 +58,7 @@ public class MainActivity extends Activity implements SensorEventListener {
         public void run() {
             handler.removeCallbacks(this);
             push(registerReceiver(null, BATTERY));
-            if (ticks++ % 5 == 0) ChargeWidget.updateAll(MainActivity.this);
+            if (!LiveService.running && ticks++ % 3 == 0) Battery.refresh(MainActivity.this);
             handler.postDelayed(this, 1000);
         }
     };
@@ -87,7 +98,8 @@ public class MainActivity extends Activity implements SensorEventListener {
             // From Android 15 the page draws behind the system bars; before that the system pads it.
             if (Build.VERSION.SDK_INT >= 35) {
                 android.graphics.Insets bars = insets.getInsets(
-                        WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+                        WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout()
+                                | WindowInsets.Type.ime());
                 insetTop = bars.top;
                 insetBottom = bars.bottom;
             }
@@ -107,6 +119,9 @@ public class MainActivity extends Activity implements SensorEventListener {
         if (accelerometer != null) {
             sensors.registerListener(this, accelerometer, SensorManager.SENSOR_DELAY_UI);
         }
+        LiveService.sync(this);
+        ChargeWidget.updateAll(this);
+        if (ready) web.evaluateJavascript("onSettings()", null);
         tick.run();
     }
 
@@ -128,9 +143,88 @@ public class MainActivity extends Activity implements SensorEventListener {
     /** Called from index.html, which is the only page this app ever loads. */
     private class Bridge {
         @JavascriptInterface
-        public void setDual(boolean on) {
-            ChargeWidget.prefs(MainActivity.this).edit().putBoolean("dual", on).apply();
-            runOnUiThread(() -> ChargeWidget.updateAll(MainActivity.this));
+        public String getSettings() {
+            SharedPreferences p = Battery.prefs(MainActivity.this);
+            try {
+                return new JSONObject()
+                        .put("live", p.getBoolean("live", false))
+                        .put("alarm", p.getBoolean("alarm", false))
+                        .put("alarmLevel", p.getInt("alarmLevel", 80))
+                        .put("heat", p.getBoolean("heat", false))
+                        .put("heatC", p.getInt("heatC", 43))
+                        .put("dual", p.getBoolean("dual", false))
+                        .put("theme", Theme.of(MainActivity.this).name())
+                        .put("blocked", !getSystemService(NotificationManager.class).areNotificationsEnabled())
+                        .toString();
+            } catch (JSONException e) {
+                return "{}";
+            }
+        }
+
+        @JavascriptInterface
+        public void set(String key, String value) {
+            SharedPreferences.Editor e = Battery.prefs(MainActivity.this).edit();
+            boolean on = "true".equals(value);
+            switch (key) {
+                case "live":
+                    e.putBoolean("live", on);
+                    if (!on) e.putBoolean("alarm", false).putBoolean("heat", false);
+                    break;
+                case "alarm":
+                case "heat":
+                    // Alerts need the app to keep running.
+                    e.putBoolean(key, on);
+                    if (on) e.putBoolean("live", true);
+                    break;
+                case "dual":
+                    e.putBoolean(key, on);
+                    break;
+                case "alarmLevel":
+                case "heatC":
+                    e.putInt(key, Integer.parseInt(value));
+                    break;
+                case "theme":
+                    e.putString(key, value);
+                    break;
+                default:
+                    return;
+            }
+            e.apply();
+            runOnUiThread(() -> {
+                boolean asks = on && (key.equals("live") || key.equals("alarm") || key.equals("heat"));
+                if (asks && Build.VERSION.SDK_INT >= 33
+                        && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                    requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
+                }
+                LiveService.sync(MainActivity.this);
+                ChargeWidget.updateAll(MainActivity.this);
+            });
+        }
+
+        @JavascriptInterface
+        public String getHistory() {
+            return ChargeLog.export(MainActivity.this);
+        }
+
+        @JavascriptInterface
+        public void nameCharge(String start, String name) {
+            ChargeLog.edit(MainActivity.this, Long.parseLong(start), name);
+        }
+
+        @JavascriptInterface
+        public void deleteCharge(String start) {
+            ChargeLog.edit(MainActivity.this, Long.parseLong(start), null);
+        }
+
+        @JavascriptInterface
+        public void openAppSettings() {
+            startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                    Uri.fromParts("package", getPackageName(), null)));
+        }
+
+        @JavascriptInterface
+        public void bedside(boolean on, boolean dim) {
+            runOnUiThread(() -> showBedside(on, dim));
         }
 
         @JavascriptInterface
@@ -148,6 +242,36 @@ public class MainActivity extends Activity implements SensorEventListener {
         }
     }
 
+    /** Full screen, screen kept on, free to rotate. */
+    private void showBedside(boolean on, boolean dim) {
+        bedside = on;
+        Window w = getWindow();
+        if (on) w.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        else w.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        WindowManager.LayoutParams p = w.getAttributes();
+        p.screenBrightness = on && dim ? 0.03f : WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE;
+        w.setAttributes(p);
+        setRequestedOrientation(on ? ActivityInfo.SCREEN_ORIENTATION_FULL_USER : ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+        w.getDecorView().setSystemUiVisibility(on
+                ? View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                : View.SYSTEM_UI_FLAG_VISIBLE);
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (bedside) web.evaluateJavascript("closeBedside()", null);
+        else super.onBackPressed();
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int code, String[] names, int[] results) {
+        super.onRequestPermissionsResult(code, names, results);
+        // The notification is posted again now that it is allowed.
+        LiveService.sync(this);
+        if (ready) web.evaluateJavascript("onSettings()", null);
+    }
+
     private void sendInsets() {
         if (!ready) return;
         float density = getResources().getDisplayMetrics().density;
@@ -160,7 +284,7 @@ public class MainActivity extends Activity implements SensorEventListener {
         if (lastPlugged == 0 && plugged > 0) {
             web.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
         }
-        if (lastPlugged != plugged) ChargeWidget.updateAll(this);
+        if (lastPlugged != plugged) Battery.refresh(this);
         lastPlugged = plugged;
 
         JSONObject o = new JSONObject();

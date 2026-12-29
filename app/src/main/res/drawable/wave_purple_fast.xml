@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+    <vector android:width="56dp" android:height="98dp" android:viewportWidth="56" android:viewportHeight="98">
+        <group android:name="back" android:translateX="-56"><path android:fillColor="#61B08AFF" android:pathData="M0,4 C10,-1 18,-1 28,4 C38,9 46,9 56,4 C66,-1 74,-1 84,4 C94,9 102,9 112,4 C122,-1 130,-1 140,4 C150,9 158,9 168,4 L168,110 L0,110 Z" /></group>
+        <group android:name="front"><path android:pathData="M0,6 C10,1.5 18,1.5 28,6 C38,10.5 46,10.5 56,6 C66,1.5 74,1.5 84,6 C94,10.5 102,10.5 112,6 C122,1.5 130,1.5 140,6 C150,10.5 158,10.5 168,6 L168,110 L0,110 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="0" android:startY="0" android:endX="0" android:endY="98"
+                    android:startColor="#B08AFF" android:endColor="#463766" />
+            </aapt:attr>
+        </path></group>
+        <group android:name="b0" android:translateY="100"><path android:fillColor="#66FFFFFF" android:pathData="M9.8,0a2.2,2.2 0,1 0,4.4 0a2.2,2.2 0,1 0,-4.4 0" /></group>
+        <group android:name="b1" android:translateY="100"><path android:fillColor="#66FFFFFF" android:pathData="M20.6,0a1.4,1.4 0,1 0,2.8 0a1.4,1.4 0,1 0,-2.8 0" /></group>
+        <group android:name="b2" android:translateY="100"><path android:fillColor="#66FFFFFF" android:pathData="M28.2,0a2.8,2.8 0,1 0,5.6 0a2.8,2.8 0,1 0,-5.6 0" /></group>
+        <group android:name="b3" android:translateY="100"><path android:fillColor="#66FFFFFF" android:pathData="M38.3,0a1.7,1.7 0,1 0,3.4 0a1.7,1.7 0,1 0,-3.4 0" /></group>
+        <group android:name="b4" android:translateY="100"><path android:fillColor="#66FFFFFF" android:pathData="M43.7,0a2.3,2.3 0,1 0,4.6 0a2.3,2.3 0,1 0,-4.6 0" /></group>
+        <group android:name="b5" android:translateY="100"><path android:fillColor="#66FFFFFF" android:pathData="M15.4,0a1.6,1.6 0,1 0,3.2 0a1.6,1.6 0,1 0,-3.2 0" /></group>
+    </vector>
+    </aapt:attr>
+    <target android:name="front"><aapt:attr name="android:animation">
+        <objectAnimator android:propertyName="translateX" android:valueFrom="0" android:valueTo="-56" android:valueType="floatType" android:duration="1600" android:startOffset="0" android:repeatCount="infinite" android:interpolator="@android:interpolator/linear" />
+    </aapt:attr></target>
+    <target android:name="back"><aapt:attr name="android:animation">
+        <objectAnimator android:propertyName="translateX" android:valueFrom="-56" android:valueTo="0" android:valueType="floatType" android:duration="2300" android:startOffset="0" android:repeatCount="infinite" android:interpolator="@android:interpolator/linear" />
+    </aapt:attr></target>
+    <target android:name="b0"><aapt:attr name="android:animation">
+        <objectAnimator android:propertyName="translateY" android:valueFrom="100" android:valueTo="10" android:valueType="floatType" android:duration="1800" android:startOffset="0" android:repeatCount="infinite" android:interpolator="@android:interpolator/linear" />
+    </aapt:attr></target>
+    <target android:name="b1"><aapt:attr name="android:animation">
+        <objectAnimator android:propertyName="translateY" android:valueFrom="100" android:valueTo="10" android:valueType="floatType" android:duration="2015" android:startOffset="906" android:repeatCount="infinite" android:interpolator="@android:interpolator/linear" />
+    </aapt:attr></target>
+    <target android:name="b2"><aapt:attr name="android:animation">
+        <objectAnimator android:propertyName="translateY" android:valueFrom="100" android:valueTo="10" android:valueType="floatType" android:duration="2230" android:startOffset="446" android:repeatCount="infinite" android:interpolator="@android:interpolator/linear" />
+    </aapt:attr></target>
+    <target android:name="b3"><aapt:attr name="android:animation">
+        <objectAnimator android:propertyName="translateY" android:valueFrom="100" android:valueTo="10" android:valueType="floatType" android:duration="2445" android:startOffset="1711" android:repeatCount="infinite" android:interpolator="@android:interpolator/linear" />
+    </aapt:attr></target>
+    <target android:name="b4"><aapt:attr name="android:animation">
+        <objectAnimator android:propertyName="translateY" android:valueFrom="100" android:valueTo="10" android:valueType="floatType" android:duration="2660" android:startOffset="930" android:repeatCount="infinite" android:interpolator="@android:interpolator/linear" />
+    </aapt:attr></target>
+    <target android:name="b5"><aapt:attr name="android:animation">
+        <objectAnimator android:propertyName="translateY" android:valueFrom="100" android:valueTo="10" android:valueType="floatType" android:duration="2875" android:startOffset="2300" android:repeatCount="infinite" android:interpolator="@android:interpolator/linear" />
+    </aapt:attr></target>
+</animated-vector>

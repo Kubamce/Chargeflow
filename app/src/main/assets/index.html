@@ -10,13 +10,13 @@
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg);color-scheme:dark}
 body{background:var(--bg);color:var(--text);font:400 16px/1.4 system-ui,-apple-system,Roboto,sans-serif;font-variant-numeric:tabular-nums;-webkit-user-select:none;user-select:none;overflow-x:hidden}
-main{max-width:480px;margin:0 auto;padding:calc(var(--top) + 12px) 16px calc(var(--bottom) + 32px)}
+main{max-width:480px;margin:0 auto;padding:calc(var(--top) + 12px) 16px calc(var(--bottom) + 84px)}
 header{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 4px}
 h1{font-size:28px;font-weight:700;letter-spacing:-.02em}
 #state{font-size:14px;font-weight:600;color:var(--tint);transition:color .6s}
 .hero{position:relative;height:400px;margin:0 -16px}
 #tank{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(transparent,#000 16px);mask-image:linear-gradient(transparent,#000 16px)}
-.pct{position:absolute;left:0;right:0;top:126px;text-align:center;pointer-events:none;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.pct{position:absolute;left:0;right:0;top:126px;text-align:center;pointer-events:none;text-shadow:0 1px 4px rgba(0,0,0,.4),0 2px 18px rgba(0,0,0,.45)}
 .pct b{font-size:64px;font-weight:700;letter-spacing:-.045em;line-height:1}
 .pct i{font-style:normal;font-size:26px;font-weight:600;margin-left:2px}
 .card{background:var(--card);border-radius:22px;margin-bottom:26px;overflow:hidden}
@@ -39,14 +39,50 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.01em;margin:0 4px 10px}
 .sw{appearance:none;flex:none;width:51px;height:31px;border-radius:16px;background:#3a414d;position:relative;transition:background .25s}
 .sw::after{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
 .sw:checked{background:#2fbf71}.sw:checked::after{transform:translateX(20px)}
-.sw:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.sw:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:3px}
 #demo{display:none;align-items:center;justify-content:space-between;gap:12px;background:#1b2230;border-radius:16px;padding:10px 10px 10px 16px;margin-bottom:10px;font-size:14px;color:#cdd5e3}
 #demo button{font:600 15px system-ui,sans-serif;color:#05070b;background:#fff;border:0;border-radius:12px;min-height:44px;padding:0 16px;white-space:nowrap}
+.hero{height:396px}
+section[hidden],#bed[hidden],[hidden]{display:none!important}
+.tab>h1{padding:8px 4px 16px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;background:#0d1016;border-top:1px solid var(--line);padding-bottom:var(--bottom)}
+nav button{flex:1;max-width:150px;height:58px;background:none;border:0;color:var(--dim);font:600 12px system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-selected=true]{color:var(--tint)}
+.row.sub{border-top:0;min-height:44px;padding-top:0}
+input[type=range]{flex:1;height:32px;accent-color:var(--tint);min-width:0}
+.sub output{min-width:58px;text-align:right;font-weight:600}
+.themes{display:flex;justify-content:space-between;padding:16px 14px}
+.themes button{background:none;border:0;color:var(--dim);font:500 13px system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:56px;padding:2px}
+.themes i{width:44px;height:44px;border-radius:50%;border:3px solid var(--card);outline:3px solid transparent;transition:outline-color .25s}
+.themes [aria-pressed=true]{color:var(--text)}.themes [aria-pressed=true] i{outline-color:#fff}
+details{margin-left:18px;padding-right:18px}details+details{border-top:1px solid var(--line)}
+summary{list-style:none;display:flex;justify-content:space-between;gap:12px;padding:12px 0;min-height:64px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary b{display:block;font-weight:600;overflow-wrap:anywhere}summary small{display:block;color:var(--dim);font-size:14px}summary div:last-child{text-align:right;flex:none}
+details .row{margin:0;padding-right:0;min-height:42px}
+details input{width:100%;font:16px system-ui,sans-serif;color:var(--text);background:#1c222c;border:0;border-radius:12px;padding:12px 14px;margin:8px 0;-webkit-user-select:text;user-select:text}
+details .del{color:#ff7566;background:none;border:0;font:600 15px system-ui,sans-serif;min-height:46px;padding:0;margin-bottom:6px}
+.bar{padding:12px 18px}.bar+.bar{border-top:1px solid var(--line)}
+.bar div{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px}.bar div span:last-child{color:var(--dim);flex:none}
+.bar i{display:block;height:8px;border-radius:4px;background:#262d38;overflow:hidden}.bar i::after{content:"";display:block;height:100%;width:var(--w);border-radius:4px;background:var(--tint)}
+.empty{padding:22px 18px;color:var(--dim)}
+#bed{position:fixed;inset:0;z-index:20;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;padding:4vh 5vw}
+#bed .time{text-align:center}#clock{font-size:min(27vw,24vh);font-weight:700;letter-spacing:-.05em;line-height:1}
+#date{font-size:19px;color:var(--dim);margin-top:4px}
+#bed .stage{position:relative;width:min(92vw,56vh);height:52vh;flex:none}
+#bedTank{width:100%;height:100%;display:block}
+#bedPct{position:absolute;left:0;right:0;top:32%;text-align:center;font-weight:700;letter-spacing:-.04em;font-size:min(17vw,8.5vh);text-shadow:0 1px 4px rgba(0,0,0,.5)}
+#bedLine{font-size:20px;font-weight:600;color:var(--tint);min-height:28px;text-align:center}
+#bedCtl{position:absolute;bottom:4vh;display:flex;gap:12px;transition:opacity .4s}#bedCtl.off{opacity:0;pointer-events:none}
+#bedCtl button{font:600 16px system-ui,sans-serif;color:#fff;background:#262d38;border:0;border-radius:24px;min-height:48px;padding:0 24px}
+@media(orientation:landscape){#bed{flex-direction:row;gap:4vw}#clock{font-size:min(19vw,46vh)}#bed .stage{width:38vw;height:88vh}#bedPct{font-size:min(8vw,15vh)}#bedLine{position:absolute;bottom:12vh;left:8vw}#bedCtl{left:8vw}}
 </style>
 </head>
 <body>
 <main>
 <div id="demo"><span>Preview with simulated numbers</span><button id="plugBtn">Plug in</button></div>
+<section class="tab" id="t-now">
 <header><h1>Battery</h1><div id="state" role="status">Reading…</div></header>
 <div class="hero"><canvas id="tank" aria-hidden="true"></canvas><div class="pct"><b id="pct">–</b><i>%</i></div></div>
 <section class="card">
@@ -58,16 +94,47 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.01em;margin:0 4px 10px}
   </div>
   <div class="trio"><div><b id="mA">–</b><span>Current</span></div><div><b id="volt">–</b><span>Voltage</span></div><div><b id="eta">–</b><span id="etaL">Time left</span></div></div>
 </section>
+<div class="card"><button class="row add" id="bedOpen">Bedside mode</button></div>
 <h2 id="sessT">This session</h2><div class="card" id="session"></div>
 <h2>Battery health</h2><div class="card" id="health"></div>
 <p class="note">Estimated from the charge your phone reports. It's most accurate above 80%.</p>
 <h2>All readings</h2><div class="card" id="details"></div>
 <p class="note">Power is measured at the battery. The charger itself delivers a little more, because the screen and heat use some.</p>
-<div id="widget" hidden><h2>Home screen widget</h2><div class="card"><button class="row add" id="addWidget">Add the widget</button></div><p class="note">If nothing happens, hold an empty spot on your home screen, then choose Widgets and Chargeflow.</p></div>
+</section>
+<section class="tab" id="t-log" hidden>
+<h1>History</h1>
+<div id="byWrap" hidden><h2>Your chargers</h2><div class="card" id="by"></div><p class="note">Highest power each one reached.</p></div>
+<h2>Charges</h2><div class="card" id="charges"></div>
+<h2>Capacity over time</h2><div class="card" id="cap"></div>
+<p class="note">One average for each month, measured when the battery is at 80% or more.</p>
+</section>
+<section class="tab" id="t-set" hidden>
+<h1>Settings</h1>
+<h2>In the background</h2>
+<div class="card">
+<label class="row"><span>Live widget and lock screen</span><input class="sw" type="checkbox" id="s-live"></label>
+<label class="row"><span>Charge alarm</span><input class="sw" type="checkbox" id="s-alarm"></label>
+<div class="row sub" id="r-alarm"><input type="range" id="s-alarmLevel" min="50" max="100" step="5" aria-label="Alarm level"><output id="o-alarmLevel"></output></div>
+<label class="row"><span>Heat warning</span><input class="sw" type="checkbox" id="s-heat"></label>
+<div class="row sub" id="r-heat"><input type="range" id="s-heatC" min="38" max="50" step="1" aria-label="Heat limit"><output id="o-heatC"></output></div>
+</div>
+<p class="note" id="blocked" hidden>Notifications are blocked for Chargeflow, so alerts can't appear. Allow them in app settings.</p>
+<p class="note">These keep a small notification visible. If they stop on their own, allow background activity and auto-launch in app settings.</p>
+<div class="card"><button class="row add" id="appSet">Open app settings</button></div>
+<h2>Color</h2><div class="card themes" id="themes"></div>
+<h2>Home screen widget</h2><div class="card"><button class="row add" id="addWidget">Add the widget</button></div>
+<p class="note">If nothing happens, hold an empty spot on your home screen, then choose Widgets and Chargeflow.</p>
 <h2>Correction</h2>
-<div class="card"><label class="row" for="dual"><span>Double the current</span><input class="sw" type="checkbox" id="dual"></label></div>
+<div class="card"><label class="row"><span>Double the current</span><input class="sw" type="checkbox" id="s-dual"></label></div>
 <p class="note">Turn this on only if your phone has a two-cell battery and the speed shows about half of what it should.</p>
+</section>
 </main>
+<nav role="tablist">
+<button role="tab" data-t="now" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M13 3 6 13h5l-1 8 8-11h-5z"/></svg>Now</button>
+<button role="tab" data-t="log" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>History</button>
+<button role="tab" data-t="set" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/></svg>Settings</button>
+</nav>
+<div id="bed" hidden><div class="time"><div id="clock"></div><div id="date"></div></div><div class="stage"><canvas id="bedTank" aria-hidden="true"></canvas><div id="bedPct"></div></div><div id="bedLine"></div><div id="bedCtl"><button id="bedDim">Dim</button><button id="bedClose">Close</button></div></div>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -77,7 +144,17 @@ const NATIVE=/ChargeflowApp/.test(navigator.userAgent);
 
 /* ---------- readings ---------- */
 let microLocked=store.get("micro")==="1";
-let dual=store.get("dual")==="1";
+const THEMES={mint:["#3ee58f","#7ea6ff"],purple:["#b08aff","#8c97bd"],gold:["#ffb938","#8fa3c7"],ice:["#55cfff","#8c9bb8"],rose:["#ff78b8","#939fc4"]};
+// In the browser preview there is no phone behind the page, so sample data stands in for it.
+const PHONE=window.App||(()=>{
+  const S={live:true,alarm:true,alarmLevel:80,heat:false,heatC:43,dual:false,theme:"mint",blocked:false},H=36e5,D=24*H,n=Date.now();
+  const c=(ago,min,from,to,peak,avg,hot,source,name)=>({start:n-ago,end:n-ago+min*6e4,from,to,peak,wms:avg*min*6e4,ms:min*6e4,hot,source,mAh0:from*52,mAh1:to*52,name});
+  let ch=[c(9*D,96,22,100,17.9,12.4,34.1,4,"Wireless pad"),c(6*D,61,31,90,31.2,21,36.5,1,"Old charger"),c(3*D,24,18,82,98.6,61,41.8,1,"Fast charger"),c(D,19,34,80,95.3,58.2,40.9,1,"Fast charger"),c(5*H,40,51,72,9.7,8.1,31.2,2,"")];
+  return{getSettings:()=>JSON.stringify(S),set(k,v){S[k]=v==="true"?true:v==="false"?false:isNaN(v)?v:+v;if(k==="live"&&!S.live)S.alarm=S.heat=false;if((k==="alarm"||k==="heat")&&S[k])S.live=true},
+    getHistory:()=>JSON.stringify({charges:ch,capacity:{"2026-10":{sum:5310,n:1},"2026-11":{sum:5275,n:1},"2026-12":{sum:5240,n:1}}}),
+    nameCharge(s,v){ch.find(x=>x.start==s).name=v},deleteCharge(s){ch=ch.filter(x=>x.start!=s)},addWidget(){},openAppSettings(){},bedside(){}};
+})();
+let conf=JSON.parse(PHONE.getSettings()),dual=conf.dual;
 // Phones disagree on units: most report microamps, some report milliamps.
 function toMilliamps(v){
   if(v==null)return null;
@@ -136,7 +213,7 @@ window.onBattery=function(raw,now=Date.now()){
   if(was&&was.plugged&&!s.plugged)scene.unplug();
   if(!was&&s.plugged)scene.cable.to=1;
   const low=s.level!=null&&s.level<=20;
-  const tint=s.charging?"#3ee58f":low?"#ff7566":"#7ea6ff";
+  const T=THEMES[conf.theme]||THEMES.mint,tint=s.charging?T[0]:low?"#ff7566":T[1];
   document.documentElement.style.setProperty("--tint",tint);scene.setTint(tint);
   scene.level.to=s.level==null?0:s.level/100;
   scene.power=s.charging&&!s.full?(s.W==null?8:s.W):0;
@@ -165,15 +242,80 @@ window.onBattery=function(raw,now=Date.now()){
 };
 window.setInsets=(t,b)=>{document.documentElement.style.setProperty("--top",t+"px");document.documentElement.style.setProperty("--bottom",b+"px")};
 window.onTilt=(x,y)=>{scene.tiltTo=Math.max(-.45,Math.min(.45,Math.atan2(x,Math.max(3,Math.abs(y)))))};
-$("dual").checked=dual;
-$("dual").onchange=e=>{dual=e.target.checked;store.set("dual",dual?"1":"0");if(window.App)App.setDual(dual);if(cur){sess=null;onBattery(cur.raw)}};
 
-if(window.App){App.setDual(dual);$("widget").hidden=false;$("addWidget").onclick=()=>App.addWidget()}
+/* ---------- tabs, settings, history, bedside ---------- */
+let tab="now";
+for(const b of document.querySelectorAll("nav button"))b.onclick=()=>{
+  tab=b.dataset.t;
+  for(const x of document.querySelectorAll("nav button"))x.setAttribute("aria-selected",x===b);
+  for(const x of["now","log","set"])$("t-"+x).hidden=x!==tab;
+  scrollTo(0,0);if(tab==="log")showHistory();if(tab==="set")onSettings();if(cur)onBattery(cur.raw);
+};
+const SW=["live","alarm","heat","dual"],SL={alarmLevel:"%",heatC:" °C"};
+function change(k,v){PHONE.set(k,String(v));const d=dual;onSettings();if(k==="dual"&&d!==dual)sess=null;if(cur)onBattery(cur.raw)}
+window.onSettings=()=>{
+  conf=JSON.parse(PHONE.getSettings());dual=conf.dual;
+  for(const k of SW)$("s-"+k).checked=conf[k];
+  for(const k in SL){$("s-"+k).value=conf[k];$("o-"+k).textContent=conf[k]+SL[k]}
+  $("r-alarm").hidden=!conf.alarm;$("r-heat").hidden=!conf.heat;$("blocked").hidden=!(conf.live&&conf.blocked);
+  for(const b of $("themes").children)b.setAttribute("aria-pressed",b.dataset.k===conf.theme);
+};
+for(const k of SW)$("s-"+k).onchange=e=>change(k,e.target.checked);
+for(const k in SL){$("s-"+k).oninput=e=>{$("o-"+k).textContent=e.target.value+SL[k]};$("s-"+k).onchange=e=>change(k,e.target.value)}
+for(const k in THEMES){const b=document.createElement("button"),i=document.createElement("i");i.style.background=THEMES[k][0];b.dataset.k=k;b.append(i,k[0].toUpperCase()+k.slice(1));b.onclick=()=>change("theme",k);$("themes").append(b)}
+$("addWidget").onclick=()=>PHONE.addWidget();$("appSet").onclick=()=>PHONE.openAppSettings();onSettings();
+
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const when=t=>new Date(t).toLocaleString([],{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+function bars(box,list){box.textContent="";for(const[a,b,p]of list){const d=el("div","bar"),h=el("div"),i=el("i");h.append(el("span","",a),el("span","",b));i.style.setProperty("--w",Math.max(2,Math.min(100,p))+"%");d.append(h,i);box.append(d)}}
+function showHistory(){
+  const{charges,capacity}=JSON.parse(PHONE.getHistory()),box=$("charges");box.textContent="";
+  if(!charges.length)box.append(el("p","empty","No charges yet. Each charge longer than a minute appears here after you unplug."));
+  for(const c of charges.slice().reverse()){
+    const d=el("details"),s=el("summary"),l=el("div"),r=el("div"),up=c.to-c.from;
+    const title=el("b","",c.name||SOURCE[c.source]||"Charger");
+    l.append(title,el("small","",when(c.start)));
+    r.append(el("b","",(up>=0?"+":"−")+Math.abs(up)+"%"),el("small","",dur((c.end-c.start)/6e4)));
+    s.append(l,r);d.append(s);const t=el("div");
+    rows(t,[["Level",c.from+"% to "+c.to+"%"],["Highest power",c.peak>0?num(c.peak,1)+" W":null],["Average power",c.ms>0?num(c.wms/c.ms,1)+" W":null],["Added",c.mAh1>c.mAh0?Math.round(c.mAh1-c.mAh0)+" mAh":null],["Reached 100% after",c.fullAt&&c.from<100?dur((c.fullAt-c.start)/6e4):null],["Hottest",c.hot>0?num(c.hot,1)+" °C":null]]);
+    const f=el("input");f.placeholder="Name this charger or cable";f.setAttribute("aria-label","Charger or cable name");f.maxLength=30;f.value=c.name||"";f.onkeydown=e=>{if(e.key==="Enter")f.blur()};
+    f.onchange=()=>{c.name=f.value.trim();PHONE.nameCharge(String(c.start),c.name);title.textContent=c.name||SOURCE[c.source]||"Charger";compare(charges)};
+    const x=el("button","del","Delete this charge");let sure=false;
+    x.onclick=()=>{if(!sure){sure=true;x.textContent="Tap again to delete";setTimeout(()=>{sure=false;x.textContent="Delete this charge"},3000);return}PHONE.deleteCharge(String(c.start));showHistory()};
+    d.append(t,f,x);box.append(d);
+  }
+  compare(charges);
+  const m=Object.keys(capacity).sort().slice(-12),vals=m.map(x=>capacity[x].sum/capacity[x].n),design=cur&&cur.design,top=design||Math.max(...vals,1);
+  if(!m.length){$("cap").textContent="";$("cap").append(el("p","empty","The first result appears once your battery is at 80% or more."))}
+  else bars($("cap"),m.map((x,i)=>[new Date(x+"-15T12:00").toLocaleDateString([],{month:"long",year:"numeric"}),Math.round(vals[i])+" mAh"+(design?" ("+Math.min(100,Math.round(vals[i]/design*100))+"%)":""),vals[i]/top*100]));
+}
+function compare(charges){
+  const g={};for(const c of charges)if(c.name&&c.peak>0)g[c.name]=Math.max(g[c.name]||0,c.peak);
+  const l=Object.entries(g).sort((a,b)=>b[1]-a[1]);$("byWrap").hidden=!l.length;
+  if(l.length)bars($("by"),l.map(([n,w])=>[n,num(w,1)+" W",w/l[0][1]*100]));
+}
+
+let bed=false,dim=false,ctl=0;
+function bedTick(){
+  if(!bed)return;const d=new Date();
+  $("clock").textContent=d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+  $("date").textContent=d.toLocaleDateString([],{weekday:"long",day:"numeric",month:"long"});
+  // Move everything a little each minute so nothing burns into the screen.
+  const m=d.getMinutes();for(const x of[...$("bed").children].slice(0,3))x.style.transform=`translate(${(m%5-2)*5}px,${(m%7-3)*4}px)`;
+  if(cur){$("bedPct").textContent=Math.round(cur.level)+"%";$("bedLine").textContent=cur.full&&cur.plugged?"Fully charged":[cur.W==null?"":num(cur.W,1)+" W",cur.etaMin==null?"":dur(cur.etaMin)+(cur.plugged?" until full":" left")].filter(Boolean).join(", ")}
+}
+function controls(){$("bedCtl").classList.remove("off");clearTimeout(ctl);ctl=setTimeout(()=>$("bedCtl").classList.add("off"),4000)}
+$("bedOpen").onclick=()=>{bed=true;dim=false;$("bedDim").textContent="Dim";$("bed").hidden=false;document.body.style.overflow="hidden";PHONE.bedside(true,false);bedTick();controls();if(calm.matches)scene.still()};
+window.closeBedside=()=>{bed=false;$("bed").hidden=true;document.body.style.overflow="";PHONE.bedside(false,false);if(calm.matches)scene.still()};
+$("bed").onclick=controls;$("bedClose").onclick=e=>{e.stopPropagation();closeBedside()};
+$("bedDim").onclick=()=>{dim=!dim;$("bedDim").textContent=dim?"Brighten":"Dim";PHONE.bedside(true,dim)};
+setInterval(bedTick,1000);
 
 /* ---------- canvases ---------- */
 function fit(c){const d=Math.min(3,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const g=c.getContext("2d");g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);return[g,w,h]}
 function niceMax(m){for(const x of[2,5,10,15,20,30,45,60,80,100,150,250])if(m<=x)return x;return Math.ceil(m/100)*100}
 function drawChart(now,tint){
+  if(tab!=="now")return;
   const[g,w,h]=fit($("chart"));
   const max=niceMax(Math.max(1,...hist.map(p=>p[1]))*1.05);
   $("chartMax").textContent="top line "+max+" W";
@@ -216,7 +358,7 @@ const scene={
     for(const r of this.rings)r.a+=dt*.85;this.rings=this.rings.filter(r=>r.a<1);
   },
   draw(){
-    const[g,w,h]=fit($("tank"));const cw=164,ch=262,cx=w/2,x0=-cw/2,top=30,R=52,[r,gr,b]=this.col.map(Math.round);
+    const[g,W,H]=fit($(bed?"bedTank":"tank")),k=bed?Math.min(W/250,H/400):1,w=W/k,h=H/k;g.scale(k,k);const cw=164,ch=262,cx=w/2,x0=-cw/2,top=30,R=52,[r,gr,b]=this.col.map(Math.round);
     const c=a=>`rgba(${r},${gr},${b},${a})`,cy=top+ch/2,base=top+ch;
     const glow=g.createRadialGradient(cx,cy,30,cx,cy,Math.min(230,h/2));glow.addColorStop(0,c(.13+.12*Math.min(1,this.flow/30)));glow.addColorStop(1,c(0));g.fillStyle=glow;g.fillRect(0,0,w,h);
     for(const q of this.rings)if(q.a>0){const e=1-Math.pow(1-q.a,3),o=e*110;g.strokeStyle=c((1-q.a)*.55);g.lineWidth=3*(1-q.a)+.5;g.beginPath();g.roundRect(cx-cw/2-o,top-o,cw+2*o,ch+2*o,R+o);g.stroke()}
@@ -244,14 +386,16 @@ const scene={
     g.restore();
   }
 };
-let prev=0;
+let prev=0,odd=false,late=0;
 function frame(t){
   requestAnimationFrame(frame);
   let dt=Math.min(.05,(t-prev)/1000||0);prev=t;
   if(!cur||calm.matches)return;
+  if(bed&&(odd=!odd)){late=dt;return}   // half the frames are plenty overnight
+  dt+=late;late=0;
   const n=Math.max(1,Math.ceil(dt/.009));for(let i=0;i<n;i++)scene.step(dt/n);
   const p=String(Math.max(0,Math.min(100,Math.round(scene.level.v*100))));if($("pct").textContent!==p)$("pct").textContent=p;
-  if(scrollY<440)scene.draw();
+  if(bed||tab==="now"&&scrollY<440)scene.draw();
 }
 requestAnimationFrame(frame);
 addEventListener("resize",()=>{if(cur){drawChart(Date.now(),getComputedStyle(document.documentElement).getPropertyValue("--tint").trim());if(calm.matches)scene.still()}});
@@ -263,7 +407,7 @@ if(!NATIVE){
   const tick=()=>{
     n++;const up=on?1-Math.exp(-(n-t0)/3):0,mA=on?5900*up+Math.sin(n)*130+300:410+Math.random()*160;
     mAh+=(on?mA:-mA)/3600;
-    onBattery({level:Math.round(mAh/48.5),scale:100,status:on?2:3,plugged:on?1:0,health:2,voltage:on?4120+Math.round(Math.random()*12):3930,temp:on?318:287,tech:"Li-ion",cycles:214,maxCur:on?3000000:null,maxVolt:on?9000000:null,curNow:Math.round(mA*1000)*(on?1:-1),curAvg:null,counter:Math.round(mAh*1000),timeToFull:null,design:5000,model:"Example phone",android:"16"});
+    onBattery({level:Math.round(mAh/52.4),scale:100,status:on?2:3,plugged:on?1:0,health:2,voltage:on?4120+Math.round(Math.random()*12):3930,temp:on?318:287,tech:"Li-ion",cycles:214,maxCur:on?3000000:null,maxVolt:on?9000000:null,curNow:Math.round(mA*1000)*(on?1:-1),curAvg:null,counter:Math.round(mAh*1000),timeToFull:null,design:5500,model:"Example phone",android:"16"});
   };
   $("plugBtn").onclick=()=>{on=!on;t0=n;$("plugBtn").textContent=on?"Unplug":"Plug in";tick()};
   tick();setInterval(tick,1000);
