@@ -17,11 +17,15 @@ jobs:
       - name: Run on emulator
         run: |
           sudo chmod 666 /dev/kvm
+          export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p $ANDROID_AVD_HOME; df -h / | tail -1
           export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH
           IMG="system-images;android-34;google_apis;x86_64"
           yes | sdkmanager "emulator" "$IMG" > /dev/null
           echo no | avdmanager create avd -n t -k "$IMG" -d pixel_6 --force
+          sed -i '/disk.dataPartition.size/d' $ANDROID_AVD_HOME/t.avd/config.ini; echo 'disk.dataPartition.size=2G' >> $ANDROID_AVD_HOME/t.avd/config.ini
           emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > emu.log 2>&1 &
+          sleep 15; tail -25 emu.log
+          pgrep -f qemu-system > /dev/null || exit 1
           timeout 400 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
           sleep 20
           adb install -r app/build/outputs/apk/debug/app-debug.apk
