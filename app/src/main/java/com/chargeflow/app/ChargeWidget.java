@@ -128,11 +128,11 @@ public class ChargeWidget extends AppWidgetProvider {
 
     private static String duration(double minutes) {
         int m = (int) Math.max(1, Math.round(minutes));
-        return m < 60 ? m + " min" : m / 60 + " h " + m % 60 + " min";
+        return m < 60 ? m + " min" : m / 60 + "h " + m % 60 + "m";
     }
 
     static RemoteViews build(Context context, Reading r, int widthDp, int heightDp) {
-        boolean small = widthDp > 0 && widthDp < 230;
+        boolean small = widthDp > 0 && widthDp < 280;
         boolean tall = !small && widthDp >= 290 && heightDp >= 150;
         RemoteViews v = new RemoteViews(context.getPackageName(),
                 small ? R.layout.widget_small : tall ? R.layout.widget_wide_tall : R.layout.widget_wide);
@@ -150,7 +150,7 @@ public class ChargeWidget extends AppWidgetProvider {
         v.setViewPadding(R.id.fill, 0, (int) Math.max(0, Math.round(top)), 0, 0);
 
         String status = r.full ? "Full" : r.charging ? "Charging" : r.plugged ? "Not charging" : "On battery";
-        String watts = r.watts < 0 ? "" : String.format(Locale.US, "%.1f W", r.watts);
+        String watts = r.watts < 0 || r.full ? "" : String.format(Locale.US, "%.1f W", r.watts);
         String eta = r.minutes <= 0 ? "" : r.charging ? "Full in " + duration(r.minutes) : duration(r.minutes) + " left";
         v.setTextViewText(R.id.percent, r.level + "%");
         v.setTextViewText(R.id.status, status);
